@@ -16,7 +16,7 @@ import WatchConnectivity
 /// - `isWatchPaired`: returns whether an Apple Watch is paired with
 ///   this iPhone, via WatchConnectivity.
 ///
-/// IMPORTANT: `.watchface` files are NOT included in this project yet.
+/// Bundled `.watchface` files are detected automatically at runtime.
 /// They must be created on a Mac/iPhone (configure a face in the Watch
 /// app, share/export it) and added to the Xcode app bundle. See
 /// ios/WatchFaces/README.md. This file cannot be compiled on Linux;
@@ -32,6 +32,8 @@ enum WatchFaceChannel {
       switch call.method {
       case "addWatchFace":
         addWatchFace(call: call, result: result)
+      case "bundledWatchFaces":
+        result(bundledWatchFaces())
       case "isWatchPaired":
         checkPairedWatch(result: result)
       default:
@@ -87,11 +89,16 @@ enum WatchFaceChannel {
     CLKWatchFaceLibrary().addWatchFace(at: url) { error in
       DispatchQueue.main.async {
         if let error = error {
+          let nsError = error as NSError
           result(
             FlutterError(
               code: "CLOCKKIT_ERROR",
-              message: error.localizedDescription,
-              details: nil
+              message: nsError.localizedDescription,
+              details: [
+                "domain": nsError.domain,
+                "code": nsError.code,
+                "message": nsError.localizedDescription,
+              ]
             )
           )
         } else {
@@ -99,6 +106,15 @@ enum WatchFaceChannel {
         }
       }
     }
+  }
+
+  /// Names (without extension) of real .watchface files in the
+  /// app bundle. Dart shows "Add to Apple Watch" only for these,
+  /// so a new bundled file works with no code change.
+  /// Files are never generated or faked by the app.
+  private static func bundledWatchFaces() -> [String] {
+    let urls = Bundle.main.urls(forResourcesWithExtension: "watchface", subdirectory: nil) ?? []
+    return urls.map { $0.deletingPathExtension().lastPathComponent }.sorted()
   }
 
   // MARK: - Paired watch check via WatchConnectivity

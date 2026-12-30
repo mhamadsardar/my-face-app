@@ -184,3 +184,41 @@ rights paperwork for generated artwork with your App Store records.
 Sorani labels render with the bundled Noto Sans Arabic font (OFL
 license in `assets/fonts/LICENSE-Noto.txt`) — keep that license file
 in the project.
+
+---
+
+## Codemagic signed TestFlight workflow (`ios-testflight`)
+
+`codemagic.yaml` now has two workflows: `ios-workflow` (unsigned IPA,
+no secrets) and `ios-testflight` (signed, uploads to TestFlight).
+**No secrets are in the repository.** Signing uses Codemagic's App
+Store Connect integration and an environment variable group.
+
+Steps only you can do:
+
+1. Join the Apple Developer Program ($99/year) with your Apple ID.
+2. In App Store Connect, create the app record for bundle ID
+   `com.mohammed.myfaces` (or change the bundle ID everywhere first:
+   Xcode project, `codemagic.yaml` `BUNDLE_ID` + `bundle_identifier`).
+   Note the numeric Apple ID shown in App Information.
+3. In App Store Connect > Users and Access > Integrations, create an
+   App Store Connect API key (Admin or App Manager role). Download the
+   `.p8` file once and note Issuer ID + Key ID. Never commit these.
+4. In Codemagic > your app > Settings > Integrations, connect App
+   Store Connect with that key and name the integration `codemagic`
+   (must match `integrations: app_store_connect: codemagic` in YAML),
+   or rename it in the YAML to match.
+5. In Codemagic > Environment variables, create group
+   `appstore_credentials` and add `APP_STORE_APPLE_ID` = the numeric
+   Apple ID from step 2. Mark values secret where applicable.
+6. In App Store Connect > TestFlight, create a beta group named
+   `Internal Testers` and add yourself, or change `beta_groups` in
+   the YAML.
+7. Run the `ios-testflight` workflow in Codemagic. It fetches/creates
+   signing files, builds a signed IPA and submits to TestFlight.
+8. Wait for Apple processing, answer export-compliance if asked, then
+   install via the TestFlight app on your iPhone and test with your
+   paired Apple Watch (especially faces with bundled `.watchface`
+   files and the photo-face route).
+9. For App Store release later: complete listing/screenshots/privacy
+   in App Store Connect, select the TestFlight build, submit for review.

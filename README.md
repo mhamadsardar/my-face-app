@@ -1,6 +1,6 @@
 # MYFaces
 
-A full Flutter app by mohammed: **60 original watch face styles** — including a **Kurdish collection** and **Kurdish Cities** faces with photorealistic artwork of Kurdish city symbols, made for Kurdish people (no other app has Kurdish faces) to
+A full Flutter app by mohammed: **60 original watch face styles** — including a **Kurdish collection** and **Kurdish Cities** faces with photorealistic artwork of Kurdish city symbols, made for Kurdish people to
 preview with the live time, customize, design your own in the Studio,
 save to your collection, and — on iPhone — add to a paired Apple Watch
 through Apple's ClockKit. Built to be published on the App Store by

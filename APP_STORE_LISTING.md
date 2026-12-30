@@ -26,7 +26,7 @@ Kurdish watch faces & more
 ## Promotional text (max 170 characters, editable anytime)
 
 ```
-New: 60 watch faces, including Kurdish faces no other app has — Newroz, Zagros, Erbil Citadel, Zakho Delal Bridge and more. Customize and send to your watch.
+60 watch face designs, including Kurdish faces — Newroz, Zagros, Erbil Citadel, Zakho Delal Bridge and more. Save a face photo and add it in the Watch app.
 ```
 
 ## Description (max 4000 characters)
@@ -34,8 +34,8 @@ New: 60 watch faces, including Kurdish faces no other app has — Newroz, Zagros
 ```
 Give your watch a fresh look every day.
 
-MYFaces is a collection of 60 original watch face styles — and the
-only one made for Kurdish people. Our Kurdish collection celebrates
+MYFaces is a collection of 60 watch face designs, with a Kurdish
+collection made for Kurdish people. It celebrates
 Newroz, the Roj sun, Zagros mountains, kilim patterns, nergiz flowers
 and Silav typography. Kurdish Cities brings photorealistic artwork of
 each city's symbol: Erbil Citadel, Sulaymaniyah Goyzha, Duhok dam lake,
@@ -57,19 +57,26 @@ FEATURES
 • MYFaces Studio: design your own face and save it
 • My Collection: saved designs and favorites, stored on your device
 • Search, category filters, sorting, grid/list views
-• One-tap "Add to Apple Watch" from your iPhone
-• Photo-face guide for using any design as a background
+• Save any design as a face photo and add it as a Photos face in the Watch app
+• "Add to Apple Watch" for designs that include a ready-made face file
 • Dark/light themes, app accent colors, 12/24-hour clock
 • No account, no ads, no tracking — the app collects no data
 
 HOW IT WORKS
 1. Browse the gallery and tap a style you like.
-2. Make it yours: pick an accent color and complications.
-3. Tap "Add to Apple Watch" and confirm in the Watch app.
-4. Long-press your watch face anytime to switch styles.
+2. Preview it with accent, band and case colors and complications.
+3. Tap "Save face photo for Apple Watch", save the photo, then in the
+   Watch app go to Face Gallery > Photos, choose the photo and tap Add.
+   The saved image is artwork only, so the watch shows the real time.
+4. Some designs include a ready-made face file; for those, an
+   "Add to Apple Watch" button appears and you confirm in the Watch app.
+   Color and complication changes made in MYFaces are not sent by that
+   button; customize the added face in the Watch app.
+5. Long-press your watch face anytime to switch styles.
 
-Faces are added using Apple's ClockKit technology. A paired Apple Watch
-is required to install faces; browsing and customizing work without one.
+Apple does not allow apps to create custom watch faces directly, which
+is why most designs use the Photos face route. A paired Apple Watch is
+required to add faces; browsing and previewing work without one.
 
 MYFaces is an independent app and is not affiliated with,
 endorsed by, or sponsored by Apple Inc. Apple, Apple Watch, iPhone and
@@ -114,13 +121,17 @@ should rate **4+**.
 ## App Review notes (paste into "Notes" for the reviewer)
 
 ```
-MYFaces shows 60 original watch face designs (artwork drawn in code
-or generated for MYFaces; no Apple artwork is used), including a
-Kurdish collection and photorealistic Kurdish city symbols. "Add to Apple Watch" uses
-ClockKit's CLKWatchFaceLibrary to add bundled .watchface files, which the
-user confirms in the Watch app. Browsing, customizing, favorites and
-search all work without a paired watch; installing a face requires an
-iPhone paired with an Apple Watch. The app collects no data.
+MYFaces shows 60 watch face designs (artwork drawn in code or generated
+for MYFaces; no Apple artwork is used), including a Kurdish collection
+and Kurdish city symbols. Most designs are added by saving a face photo
+and choosing it as a Photos face in the Watch app, because Apple does
+not allow apps to create custom faces directly. Designs that include a
+real bundled .watchface file show an "Add to Apple Watch" button using
+ClockKit's CLKWatchFaceLibrary, confirmed by the user in the Watch app;
+the app detects bundled files automatically and never generates or
+fakes .watchface files. Browsing, previewing, favorites and search work
+without a paired watch; adding a face requires an iPhone paired with an
+Apple Watch. The app collects no data.
 ```
 
 ## Screenshot plan

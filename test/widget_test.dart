@@ -51,7 +51,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Accent color'), findsOneWidget);
     expect(find.text('Band color'), findsOneWidget);
-    expect(find.text('Add to Apple Watch'), findsOneWidget);
+    // No bundled .watchface file for this face in tests (non-iOS),
+    // so only the photo route is the main button.
+    expect(find.text('Add to Apple Watch'), findsNothing);
+    expect(find.text('Save face photo for Apple Watch'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
 

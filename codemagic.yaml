@@ -82,3 +82,58 @@ workflows:
     artifacts:
       - myfaces-watch-unsigned.ipa
       - build/ios/iphoneos/*.app
+
+  ios-testflight:
+    name: iOS TestFlight (signed)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: codemagic
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      groups:
+        - appstore_credentials
+      vars:
+        BUNDLE_ID: "com.mohammed.myfaces"
+        APP_STORE_APPLE_ID: $APP_STORE_APPLE_ID
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.mohammed.myfaces
+    scripts:
+      - name: Restore binary assets
+        script: |
+          python3 - <<'PY'
+          import os, base64, glob
+          for src in glob.glob('binary-assets/**/*.b64', recursive=True):
+              dest = src[len('binary-assets/'):-4]
+              os.makedirs(os.path.dirname(dest), exist_ok=True)
+              open(dest, 'wb').write(base64.b64decode(open(src).read()))
+          print('binary assets restored')
+          PY
+      - name: Bundle .watchface files into iOS app
+        script: python3 tools/add_watchfaces_to_xcode.py
+      - name: Set up code signing
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Get Flutter packages
+        script: flutter pub get
+      - name: Build signed IPA
+        script: |
+          flutter build ipa --release \
+            --build-name=1.0.0 \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=$HOME/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        beta_groups:
+          - Internal Testers
