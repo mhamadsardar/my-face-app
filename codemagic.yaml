@@ -14,6 +14,12 @@ workflows:
           import os, base64, glob, collections
           groups=collections.defaultdict(list)
           for src in glob.glob('binary-assets/**/*.b64*', recursive=True):
+              # Generated .watchface files are rebuilt from artwork below;
+              # only real Apple-shared solar/modular are restored.
+              if '/WatchFaces/' in src and not any(
+                  src.split('/')[-1].startswith(n + '.watchface.b64')
+                  for n in ('solar', 'modular')):
+                  continue
               groups[src.split('.b64')[0]+'.b64'].append(src)
           for base,parts in groups.items():
               dest=base[len('binary-assets/'):-4]
@@ -21,6 +27,11 @@ workflows:
               open(dest,'wb').write(base64.b64decode(''.join(open(p).read() for p in sorted(parts))))
           print('binary assets restored')
           PY
+      - name: Generate .watchface files from artwork
+        script: |
+          python3 -m pip install Pillow || python3 -m pip install --break-system-packages Pillow
+          python3 tools/make_photo_faces.py --all
+          ls -l ios/WatchFaces/*.watchface
       - name: Bundle .watchface files into iOS app
         script: python3 tools/add_watchfaces_to_xcode.py
       - name: Generate missing app icons
@@ -112,6 +123,12 @@ workflows:
           import os, base64, glob, collections
           groups=collections.defaultdict(list)
           for src in glob.glob('binary-assets/**/*.b64*', recursive=True):
+              # Generated .watchface files are rebuilt from artwork below;
+              # only real Apple-shared solar/modular are restored.
+              if '/WatchFaces/' in src and not any(
+                  src.split('/')[-1].startswith(n + '.watchface.b64')
+                  for n in ('solar', 'modular')):
+                  continue
               groups[src.split('.b64')[0]+'.b64'].append(src)
           for base,parts in groups.items():
               dest=base[len('binary-assets/'):-4]
@@ -119,6 +136,11 @@ workflows:
               open(dest,'wb').write(base64.b64decode(''.join(open(p).read() for p in sorted(parts))))
           print('binary assets restored')
           PY
+      - name: Generate .watchface files from artwork
+        script: |
+          python3 -m pip install Pillow || python3 -m pip install --break-system-packages Pillow
+          python3 tools/make_photo_faces.py --all
+          ls -l ios/WatchFaces/*.watchface
       - name: Bundle .watchface files into iOS app
         script: python3 tools/add_watchfaces_to_xcode.py
       - name: Set up code signing

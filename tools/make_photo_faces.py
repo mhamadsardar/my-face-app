@@ -4,7 +4,10 @@ Format copied from real Photos.watchface files shared from Watch app
 (Series 9 45mm, watchOS 26.6): parmesan bundle face, Images.plist v2
 layouts, Resources/base_<UUID>.heic (JPEG data in one real sample).
 Undocumented; not proven until tested on watch. User confirms in Watch app.
-Default builds erbil-city only.
+Default builds erbil-city only. `--all` builds every artwork face plus the
+complication presets below; Codemagic runs that at build time, so generated
+.watchface files (and their base64) are never committed/pushed. Pass `--b64`
+only if base64 copies under binary-assets/ are explicitly wanted.
 """
 import base64, io, json, os, plistlib, sys, time, uuid, zipfile
 from PIL import Image, ImageDraw
@@ -63,7 +66,18 @@ PRESETS={
  "info":{"top":("Calendar",CAL,"com.apple.DateComplicationsHost",None),"bottom":("Weather",WEATHER_COND,"com.apple.weather.watchapp",1069513131)},
  "activity":{"top":("Weather",WEATHER_TEMP,"com.apple.weather.watchapp",1069513131),"bottom":("Activity",ACTIVITY,"com.apple.ActivityMonitorApp",1208224953)},
 }
-def build(face_id,preset="plain"):
+# Extra complication-preset files built by --all, in addition to a plain
+# file for every face in ARTWORK. (solar/modular are real Apple-shared
+# files, not generated here; they stay as small base64 in binary-assets/.)
+ALL_PRESETS=[
+ ("erbil-city","info"),("erbil-city","activity"),
+ ("sulaymaniyah-city","info"),("duhok-city","activity"),
+ ("classic-hewler-lcd","info"),("aesthetic-nergiz","info"),
+ ("comp-hewler-rings","info"),("comp-zagros-gauges","activity"),
+ ("comp-roj-dials","info"),("comp-kilim-grid","activity"),
+ ("comp-newroz-arc","info"),("comp-halgurd-gauges","activity"),
+]
+def build(face_id,preset="plain",write_b64=False):
  if face_id not in ARTWORK: raise SystemExit(f"No artwork for {face_id}")
  art=Image.open(os.path.join(ROOT,ARTWORK[face_id])).convert("RGB")
  uid=str(uuid.uuid4()).upper(); base=f"base_{uid}.heic"
@@ -100,7 +114,8 @@ def build(face_id,preset="plain"):
   ("Resources/Images.plist",plistlib.dumps({"imageList":[item],"version":2},fmt=plistlib.FMT_BINARY)),
   (f"Resources/{base}",img),
   ("no_borders_snapshot.png",png(rounded(crop_ratio(art,594/726).resize((594,726),Image.LANCZOS))))]
- os.makedirs(WATCHFACES_DIR,exist_ok=True); os.makedirs(B64_DIR,exist_ok=True)
+ os.makedirs(WATCHFACES_DIR,exist_ok=True)
+ if write_b64: os.makedirs(B64_DIR,exist_ok=True)
  out_id=face_id if preset=="plain" else f"{face_id}-{preset}"
  out=os.path.join(WATCHFACES_DIR,f"{out_id}.watchface")
  with zipfile.ZipFile(out,"w",zipfile.ZIP_DEFLATED) as z:
@@ -109,13 +124,22 @@ def build(face_id,preset="plain"):
    zi.external_attr=(0o40755<<16|0x10) if name.endswith("/") else (0o100644<<16)
    z.writestr(zi,data,compress_type=zipfile.ZIP_STORED if name.endswith("/") else zipfile.ZIP_DEFLATED)
  data=open(out,"rb").read()
- b64=base64.b64encode(data).decode()
- for old in os.listdir(B64_DIR):
-  if old.startswith(f"{out_id}.watchface.b64"): os.remove(os.path.join(B64_DIR,old))
- for i in range(0,len(b64),1000000):  # split parts max 1MB for repo push
-  open(os.path.join(B64_DIR,f"{out_id}.watchface.b64.{i//1000000:02d}"),"w").write(b64[i:i+1000000])
+ if write_b64:
+  b64=base64.b64encode(data).decode()
+  for old in os.listdir(B64_DIR):
+   if old.startswith(f"{out_id}.watchface.b64"): os.remove(os.path.join(B64_DIR,old))
+  for i in range(0,len(b64),1000000):  # split parts max 1MB for repo push
+   open(os.path.join(B64_DIR,f"{out_id}.watchface.b64.{i//1000000:02d}"),"w").write(b64[i:i+1000000])
  print(out_id,out,len(data)); return out
 if __name__=="__main__":
- for arg in sys.argv[1:] or ["erbil-city"]:
-  fid,_,preset=arg.partition(":"); build(fid,preset or "plain")
+ args=sys.argv[1:]
+ write_b64="--b64" in args; args=[a for a in args if a!="--b64"]
+ if "--all" in args:
+  jobs=[(fid,"plain") for fid in ARTWORK]+ALL_PRESETS
+ else:
+  jobs=[]
+  for arg in args or ["erbil-city"]:
+   fid,_,preset=arg.partition(":"); jobs.append((fid,preset or "plain"))
+ for fid,preset in jobs: build(fid,preset,write_b64=write_b64)
+ print(f"built {len(jobs)} .watchface files")
  print("NOTE: undocumented, test on watch; user confirms in Watch app.")

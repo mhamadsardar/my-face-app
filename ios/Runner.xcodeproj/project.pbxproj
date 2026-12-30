@@ -17,6 +17,48 @@
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		4242F3DA30908906CD0ABF6B /* aesthetic-chai.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 294F15EEBEE581B1768FCC06 /* aesthetic-chai.watchface */; };
+		990A820A5F7EBECBE6874E3B /* aesthetic-hawraman-sage.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 76D0724C8BD72E9CC6D8D8C3 /* aesthetic-hawraman-sage.watchface */; };
+		C6E35613177FA57F96F36890 /* aesthetic-hinar.watchface in Resources */ = {isa = PBXBuildFile; fileRef = E868352D0F2D0FD1E46F2C98 /* aesthetic-hinar.watchface */; };
+		A8A274D1F23CD082D47D59DB /* aesthetic-kilim-rose.watchface in Resources */ = {isa = PBXBuildFile; fileRef = C9EF6FD34E9A44F94A03B2BF /* aesthetic-kilim-rose.watchface */; };
+		6FDAD181F76612E65AB7E045 /* aesthetic-nergiz-info.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 16E4C785CCA681A9A08BF952 /* aesthetic-nergiz-info.watchface */; };
+		03F0B107383F001129957BA8 /* aesthetic-nergiz.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 0253A7D379AFEB1D4D288C8B /* aesthetic-nergiz.watchface */; };
+		EBAFB921D7E95CDB9482E731 /* aesthetic-zagros-cream.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 29C74ACE6CDBEA367CFE161F /* aesthetic-zagros-cream.watchface */; };
+		80304983454B186F2DD5F43A /* akre-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = B676094A4D2536D9AC15354F /* akre-city.watchface */; };
+		7F0D9215C118859329AEE36A /* amedi-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = F06DD53D7DFA6E7A456C08A2 /* amedi-city.watchface */; };
+		160C2600E0A02BBA67439D18 /* classic-hewler-lcd-info.watchface in Resources */ = {isa = PBXBuildFile; fileRef = D2FC6640ADE579CB64BDF208 /* classic-hewler-lcd-info.watchface */; };
+		DB672EF42A7BD1BD04A0B43C /* classic-hewler-lcd.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 07B100BB2B885606E64EB494 /* classic-hewler-lcd.watchface */; };
+		7D9F30DB73126A6D455646EA /* classic-kilim-digital.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 2F4A70328E3BD27C0C188208 /* classic-kilim-digital.watchface */; };
+		D668602F14AF2CB6F59BF990 /* classic-newroz-digital.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 92E76007397F316EE00BF1F2 /* classic-newroz-digital.watchface */; };
+		42C4E100F156F00A8A71F703 /* classic-roj-digital.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 2513CEE4B49886B4060FB59B /* classic-roj-digital.watchface */; };
+		7F589533FD531609FA7F1E0D /* classic-suli-lcd.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 9AE9046CFDDC7D3D60472B4E /* classic-suli-lcd.watchface */; };
+		035A30ED4055A7D3CF74A683 /* classic-zagros-lcd.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 4D8301B43889EAFC162016AE /* classic-zagros-lcd.watchface */; };
+		52C5A1CCAD16B4639F0E7BD2 /* comp-halgurd-gauges-activity.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 0C71F4BC9DBFF8E6033AB539 /* comp-halgurd-gauges-activity.watchface */; };
+		0206FD227570BFF6BB5EBD29 /* comp-halgurd-gauges.watchface in Resources */ = {isa = PBXBuildFile; fileRef = C5C21FB55A2ECEE21AFEF875 /* comp-halgurd-gauges.watchface */; };
+		A40CB5C44246C09E74BBB25F /* comp-hewler-rings-info.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 11B21F2114011A3CDA0C0C8D /* comp-hewler-rings-info.watchface */; };
+		2885EF7BAD33870723072FD9 /* comp-hewler-rings.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 60372C5C5C1090E14105470E /* comp-hewler-rings.watchface */; };
+		F84B554E6ED42789A0CA527E /* comp-kilim-grid-activity.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 980BD430D09E28B3B96F763D /* comp-kilim-grid-activity.watchface */; };
+		9D51FC2DCBC427998BA15AF4 /* comp-kilim-grid.watchface in Resources */ = {isa = PBXBuildFile; fileRef = BE55F1A525223C2EAFF79EEC /* comp-kilim-grid.watchface */; };
+		F6D01A7CEF5ECF34C0200E48 /* comp-newroz-arc-info.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 0C0298762649FF2E07D817D8 /* comp-newroz-arc-info.watchface */; };
+		9238AAFD4174BA27514B212B /* comp-newroz-arc.watchface in Resources */ = {isa = PBXBuildFile; fileRef = DE0976ADF4D8308D09DCD5AF /* comp-newroz-arc.watchface */; };
+		E0ABB1602DC0EB56CF9CCB0D /* comp-roj-dials-info.watchface in Resources */ = {isa = PBXBuildFile; fileRef = B834DB56EA8AF7EA800622C6 /* comp-roj-dials-info.watchface */; };
+		11FBA37DEE0145C580461F1D /* comp-roj-dials.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 1326EAEF8F88F8C7435821CF /* comp-roj-dials.watchface */; };
+		AFA47F9639CA25DDF044F07A /* comp-zagros-gauges-activity.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 559685B653547233806FB165 /* comp-zagros-gauges-activity.watchface */; };
+		CF46DC07F480BD123BB9F6E1 /* comp-zagros-gauges.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 1D9E2D63631484B145DBE49D /* comp-zagros-gauges.watchface */; };
+		FEEF48F056878D8DA32FF7D7 /* duhok-city-activity.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 23F5FBDB64C9AB8F322B8F61 /* duhok-city-activity.watchface */; };
+		FB09F3ABC2DA9479908553B2 /* duhok-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 394C693B6F6AB71EA3873F81 /* duhok-city.watchface */; };
+		8813EDD8AB8B3B1970FB269A /* erbil-city-activity.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 5C9D6C9BD7E7CCEF05226D7C /* erbil-city-activity.watchface */; };
+		04E71F4748714FF001B7BE91 /* erbil-city-info.watchface in Resources */ = {isa = PBXBuildFile; fileRef = EC0DBC791EE221ADA5FA1395 /* erbil-city-info.watchface */; };
+		D074F9B88967FC0484F927C7 /* erbil-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = DB807D4DC8FE174BB7A971DF /* erbil-city.watchface */; };
+		D18A7F27BE224AA19BB35D92 /* halabja-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 796DF7E8777220E88415306F /* halabja-city.watchface */; };
+		A721A01033DB41C06BC26F54 /* kirkuk-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 41471411B44650F416BBF1CC /* kirkuk-city.watchface */; };
+		1737CC98D334DBBD2A4776FF /* korek-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 0AAC458DD6AFF5E9F09DE942 /* korek-city.watchface */; };
+		4846D89378A1829D2496D268 /* modular.watchface in Resources */ = {isa = PBXBuildFile; fileRef = E6BA0461284BF659284EC4E7 /* modular.watchface */; };
+		7FCC38012AE2C4CD8CF49426 /* rawandiz-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = B4B976483E85CF7106B9C2B3 /* rawandiz-city.watchface */; };
+		E9444882CD366A5735B28341 /* solar.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 0895044C1CEB8F73C92F1330 /* solar.watchface */; };
+		ADF01C996C5FC41C7943981B /* sulaymaniyah-city-info.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 8329E5345B3C5789DA211593 /* sulaymaniyah-city-info.watchface */; };
+		275484BEC7992A0DBDF190AC /* sulaymaniyah-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 38F91ED2020F9E5E146503F9 /* sulaymaniyah-city.watchface */; };
+		30AC337CCDCB1DD2550981A8 /* zakho-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 6F3B4DA1649E5B8919BD7790 /* zakho-city.watchface */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -61,6 +103,48 @@
 		97C146FD1CF9000F007C117D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		294F15EEBEE581B1768FCC06 /* aesthetic-chai.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = aesthetic-chai.watchface; path = "../WatchFaces/aesthetic-chai.watchface"; sourceTree = "<group>"; };
+		76D0724C8BD72E9CC6D8D8C3 /* aesthetic-hawraman-sage.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = aesthetic-hawraman-sage.watchface; path = "../WatchFaces/aesthetic-hawraman-sage.watchface"; sourceTree = "<group>"; };
+		E868352D0F2D0FD1E46F2C98 /* aesthetic-hinar.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = aesthetic-hinar.watchface; path = "../WatchFaces/aesthetic-hinar.watchface"; sourceTree = "<group>"; };
+		C9EF6FD34E9A44F94A03B2BF /* aesthetic-kilim-rose.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = aesthetic-kilim-rose.watchface; path = "../WatchFaces/aesthetic-kilim-rose.watchface"; sourceTree = "<group>"; };
+		16E4C785CCA681A9A08BF952 /* aesthetic-nergiz-info.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = aesthetic-nergiz-info.watchface; path = "../WatchFaces/aesthetic-nergiz-info.watchface"; sourceTree = "<group>"; };
+		0253A7D379AFEB1D4D288C8B /* aesthetic-nergiz.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = aesthetic-nergiz.watchface; path = "../WatchFaces/aesthetic-nergiz.watchface"; sourceTree = "<group>"; };
+		29C74ACE6CDBEA367CFE161F /* aesthetic-zagros-cream.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = aesthetic-zagros-cream.watchface; path = "../WatchFaces/aesthetic-zagros-cream.watchface"; sourceTree = "<group>"; };
+		B676094A4D2536D9AC15354F /* akre-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = akre-city.watchface; path = "../WatchFaces/akre-city.watchface"; sourceTree = "<group>"; };
+		F06DD53D7DFA6E7A456C08A2 /* amedi-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = amedi-city.watchface; path = "../WatchFaces/amedi-city.watchface"; sourceTree = "<group>"; };
+		D2FC6640ADE579CB64BDF208 /* classic-hewler-lcd-info.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = classic-hewler-lcd-info.watchface; path = "../WatchFaces/classic-hewler-lcd-info.watchface"; sourceTree = "<group>"; };
+		07B100BB2B885606E64EB494 /* classic-hewler-lcd.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = classic-hewler-lcd.watchface; path = "../WatchFaces/classic-hewler-lcd.watchface"; sourceTree = "<group>"; };
+		2F4A70328E3BD27C0C188208 /* classic-kilim-digital.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = classic-kilim-digital.watchface; path = "../WatchFaces/classic-kilim-digital.watchface"; sourceTree = "<group>"; };
+		92E76007397F316EE00BF1F2 /* classic-newroz-digital.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = classic-newroz-digital.watchface; path = "../WatchFaces/classic-newroz-digital.watchface"; sourceTree = "<group>"; };
+		2513CEE4B49886B4060FB59B /* classic-roj-digital.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = classic-roj-digital.watchface; path = "../WatchFaces/classic-roj-digital.watchface"; sourceTree = "<group>"; };
+		9AE9046CFDDC7D3D60472B4E /* classic-suli-lcd.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = classic-suli-lcd.watchface; path = "../WatchFaces/classic-suli-lcd.watchface"; sourceTree = "<group>"; };
+		4D8301B43889EAFC162016AE /* classic-zagros-lcd.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = classic-zagros-lcd.watchface; path = "../WatchFaces/classic-zagros-lcd.watchface"; sourceTree = "<group>"; };
+		0C71F4BC9DBFF8E6033AB539 /* comp-halgurd-gauges-activity.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-halgurd-gauges-activity.watchface; path = "../WatchFaces/comp-halgurd-gauges-activity.watchface"; sourceTree = "<group>"; };
+		C5C21FB55A2ECEE21AFEF875 /* comp-halgurd-gauges.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-halgurd-gauges.watchface; path = "../WatchFaces/comp-halgurd-gauges.watchface"; sourceTree = "<group>"; };
+		11B21F2114011A3CDA0C0C8D /* comp-hewler-rings-info.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-hewler-rings-info.watchface; path = "../WatchFaces/comp-hewler-rings-info.watchface"; sourceTree = "<group>"; };
+		60372C5C5C1090E14105470E /* comp-hewler-rings.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-hewler-rings.watchface; path = "../WatchFaces/comp-hewler-rings.watchface"; sourceTree = "<group>"; };
+		980BD430D09E28B3B96F763D /* comp-kilim-grid-activity.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-kilim-grid-activity.watchface; path = "../WatchFaces/comp-kilim-grid-activity.watchface"; sourceTree = "<group>"; };
+		BE55F1A525223C2EAFF79EEC /* comp-kilim-grid.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-kilim-grid.watchface; path = "../WatchFaces/comp-kilim-grid.watchface"; sourceTree = "<group>"; };
+		0C0298762649FF2E07D817D8 /* comp-newroz-arc-info.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-newroz-arc-info.watchface; path = "../WatchFaces/comp-newroz-arc-info.watchface"; sourceTree = "<group>"; };
+		DE0976ADF4D8308D09DCD5AF /* comp-newroz-arc.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-newroz-arc.watchface; path = "../WatchFaces/comp-newroz-arc.watchface"; sourceTree = "<group>"; };
+		B834DB56EA8AF7EA800622C6 /* comp-roj-dials-info.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-roj-dials-info.watchface; path = "../WatchFaces/comp-roj-dials-info.watchface"; sourceTree = "<group>"; };
+		1326EAEF8F88F8C7435821CF /* comp-roj-dials.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-roj-dials.watchface; path = "../WatchFaces/comp-roj-dials.watchface"; sourceTree = "<group>"; };
+		559685B653547233806FB165 /* comp-zagros-gauges-activity.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-zagros-gauges-activity.watchface; path = "../WatchFaces/comp-zagros-gauges-activity.watchface"; sourceTree = "<group>"; };
+		1D9E2D63631484B145DBE49D /* comp-zagros-gauges.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = comp-zagros-gauges.watchface; path = "../WatchFaces/comp-zagros-gauges.watchface"; sourceTree = "<group>"; };
+		23F5FBDB64C9AB8F322B8F61 /* duhok-city-activity.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = duhok-city-activity.watchface; path = "../WatchFaces/duhok-city-activity.watchface"; sourceTree = "<group>"; };
+		394C693B6F6AB71EA3873F81 /* duhok-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = duhok-city.watchface; path = "../WatchFaces/duhok-city.watchface"; sourceTree = "<group>"; };
+		5C9D6C9BD7E7CCEF05226D7C /* erbil-city-activity.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = erbil-city-activity.watchface; path = "../WatchFaces/erbil-city-activity.watchface"; sourceTree = "<group>"; };
+		EC0DBC791EE221ADA5FA1395 /* erbil-city-info.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = erbil-city-info.watchface; path = "../WatchFaces/erbil-city-info.watchface"; sourceTree = "<group>"; };
+		DB807D4DC8FE174BB7A971DF /* erbil-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = erbil-city.watchface; path = "../WatchFaces/erbil-city.watchface"; sourceTree = "<group>"; };
+		796DF7E8777220E88415306F /* halabja-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = halabja-city.watchface; path = "../WatchFaces/halabja-city.watchface"; sourceTree = "<group>"; };
+		41471411B44650F416BBF1CC /* kirkuk-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = kirkuk-city.watchface; path = "../WatchFaces/kirkuk-city.watchface"; sourceTree = "<group>"; };
+		0AAC458DD6AFF5E9F09DE942 /* korek-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = korek-city.watchface; path = "../WatchFaces/korek-city.watchface"; sourceTree = "<group>"; };
+		E6BA0461284BF659284EC4E7 /* modular.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = modular.watchface; path = "../WatchFaces/modular.watchface"; sourceTree = "<group>"; };
+		B4B976483E85CF7106B9C2B3 /* rawandiz-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = rawandiz-city.watchface; path = "../WatchFaces/rawandiz-city.watchface"; sourceTree = "<group>"; };
+		0895044C1CEB8F73C92F1330 /* solar.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = solar.watchface; path = "../WatchFaces/solar.watchface"; sourceTree = "<group>"; };
+		8329E5345B3C5789DA211593 /* sulaymaniyah-city-info.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = sulaymaniyah-city-info.watchface; path = "../WatchFaces/sulaymaniyah-city-info.watchface"; sourceTree = "<group>"; };
+		38F91ED2020F9E5E146503F9 /* sulaymaniyah-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = sulaymaniyah-city.watchface; path = "../WatchFaces/sulaymaniyah-city.watchface"; sourceTree = "<group>"; };
+		6F3B4DA1649E5B8919BD7790 /* zakho-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = zakho-city.watchface; path = "../WatchFaces/zakho-city.watchface"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,6 +201,48 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				6F3B4DA1649E5B8919BD7790 /* zakho-city.watchface */,
+				38F91ED2020F9E5E146503F9 /* sulaymaniyah-city.watchface */,
+				8329E5345B3C5789DA211593 /* sulaymaniyah-city-info.watchface */,
+				0895044C1CEB8F73C92F1330 /* solar.watchface */,
+				B4B976483E85CF7106B9C2B3 /* rawandiz-city.watchface */,
+				E6BA0461284BF659284EC4E7 /* modular.watchface */,
+				0AAC458DD6AFF5E9F09DE942 /* korek-city.watchface */,
+				41471411B44650F416BBF1CC /* kirkuk-city.watchface */,
+				796DF7E8777220E88415306F /* halabja-city.watchface */,
+				DB807D4DC8FE174BB7A971DF /* erbil-city.watchface */,
+				EC0DBC791EE221ADA5FA1395 /* erbil-city-info.watchface */,
+				5C9D6C9BD7E7CCEF05226D7C /* erbil-city-activity.watchface */,
+				394C693B6F6AB71EA3873F81 /* duhok-city.watchface */,
+				23F5FBDB64C9AB8F322B8F61 /* duhok-city-activity.watchface */,
+				1D9E2D63631484B145DBE49D /* comp-zagros-gauges.watchface */,
+				559685B653547233806FB165 /* comp-zagros-gauges-activity.watchface */,
+				1326EAEF8F88F8C7435821CF /* comp-roj-dials.watchface */,
+				B834DB56EA8AF7EA800622C6 /* comp-roj-dials-info.watchface */,
+				DE0976ADF4D8308D09DCD5AF /* comp-newroz-arc.watchface */,
+				0C0298762649FF2E07D817D8 /* comp-newroz-arc-info.watchface */,
+				BE55F1A525223C2EAFF79EEC /* comp-kilim-grid.watchface */,
+				980BD430D09E28B3B96F763D /* comp-kilim-grid-activity.watchface */,
+				60372C5C5C1090E14105470E /* comp-hewler-rings.watchface */,
+				11B21F2114011A3CDA0C0C8D /* comp-hewler-rings-info.watchface */,
+				C5C21FB55A2ECEE21AFEF875 /* comp-halgurd-gauges.watchface */,
+				0C71F4BC9DBFF8E6033AB539 /* comp-halgurd-gauges-activity.watchface */,
+				4D8301B43889EAFC162016AE /* classic-zagros-lcd.watchface */,
+				9AE9046CFDDC7D3D60472B4E /* classic-suli-lcd.watchface */,
+				2513CEE4B49886B4060FB59B /* classic-roj-digital.watchface */,
+				92E76007397F316EE00BF1F2 /* classic-newroz-digital.watchface */,
+				2F4A70328E3BD27C0C188208 /* classic-kilim-digital.watchface */,
+				07B100BB2B885606E64EB494 /* classic-hewler-lcd.watchface */,
+				D2FC6640ADE579CB64BDF208 /* classic-hewler-lcd-info.watchface */,
+				F06DD53D7DFA6E7A456C08A2 /* amedi-city.watchface */,
+				B676094A4D2536D9AC15354F /* akre-city.watchface */,
+				29C74ACE6CDBEA367CFE161F /* aesthetic-zagros-cream.watchface */,
+				0253A7D379AFEB1D4D288C8B /* aesthetic-nergiz.watchface */,
+				16E4C785CCA681A9A08BF952 /* aesthetic-nergiz-info.watchface */,
+				C9EF6FD34E9A44F94A03B2BF /* aesthetic-kilim-rose.watchface */,
+				E868352D0F2D0FD1E46F2C98 /* aesthetic-hinar.watchface */,
+				76D0724C8BD72E9CC6D8D8C3 /* aesthetic-hawraman-sage.watchface */,
+				294F15EEBEE581B1768FCC06 /* aesthetic-chai.watchface */,
 				97C146FA1CF9000F007C117D /* Main.storyboard */,
 				97C146FD1CF9000F007C117D /* Assets.xcassets */,
 				97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */,
@@ -228,6 +354,48 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				30AC337CCDCB1DD2550981A8 /* zakho-city.watchface in Resources */,
+				275484BEC7992A0DBDF190AC /* sulaymaniyah-city.watchface in Resources */,
+				ADF01C996C5FC41C7943981B /* sulaymaniyah-city-info.watchface in Resources */,
+				E9444882CD366A5735B28341 /* solar.watchface in Resources */,
+				7FCC38012AE2C4CD8CF49426 /* rawandiz-city.watchface in Resources */,
+				4846D89378A1829D2496D268 /* modular.watchface in Resources */,
+				1737CC98D334DBBD2A4776FF /* korek-city.watchface in Resources */,
+				A721A01033DB41C06BC26F54 /* kirkuk-city.watchface in Resources */,
+				D18A7F27BE224AA19BB35D92 /* halabja-city.watchface in Resources */,
+				D074F9B88967FC0484F927C7 /* erbil-city.watchface in Resources */,
+				04E71F4748714FF001B7BE91 /* erbil-city-info.watchface in Resources */,
+				8813EDD8AB8B3B1970FB269A /* erbil-city-activity.watchface in Resources */,
+				FB09F3ABC2DA9479908553B2 /* duhok-city.watchface in Resources */,
+				FEEF48F056878D8DA32FF7D7 /* duhok-city-activity.watchface in Resources */,
+				CF46DC07F480BD123BB9F6E1 /* comp-zagros-gauges.watchface in Resources */,
+				AFA47F9639CA25DDF044F07A /* comp-zagros-gauges-activity.watchface in Resources */,
+				11FBA37DEE0145C580461F1D /* comp-roj-dials.watchface in Resources */,
+				E0ABB1602DC0EB56CF9CCB0D /* comp-roj-dials-info.watchface in Resources */,
+				9238AAFD4174BA27514B212B /* comp-newroz-arc.watchface in Resources */,
+				F6D01A7CEF5ECF34C0200E48 /* comp-newroz-arc-info.watchface in Resources */,
+				9D51FC2DCBC427998BA15AF4 /* comp-kilim-grid.watchface in Resources */,
+				F84B554E6ED42789A0CA527E /* comp-kilim-grid-activity.watchface in Resources */,
+				2885EF7BAD33870723072FD9 /* comp-hewler-rings.watchface in Resources */,
+				A40CB5C44246C09E74BBB25F /* comp-hewler-rings-info.watchface in Resources */,
+				0206FD227570BFF6BB5EBD29 /* comp-halgurd-gauges.watchface in Resources */,
+				52C5A1CCAD16B4639F0E7BD2 /* comp-halgurd-gauges-activity.watchface in Resources */,
+				035A30ED4055A7D3CF74A683 /* classic-zagros-lcd.watchface in Resources */,
+				7F589533FD531609FA7F1E0D /* classic-suli-lcd.watchface in Resources */,
+				42C4E100F156F00A8A71F703 /* classic-roj-digital.watchface in Resources */,
+				D668602F14AF2CB6F59BF990 /* classic-newroz-digital.watchface in Resources */,
+				7D9F30DB73126A6D455646EA /* classic-kilim-digital.watchface in Resources */,
+				DB672EF42A7BD1BD04A0B43C /* classic-hewler-lcd.watchface in Resources */,
+				160C2600E0A02BBA67439D18 /* classic-hewler-lcd-info.watchface in Resources */,
+				7F0D9215C118859329AEE36A /* amedi-city.watchface in Resources */,
+				80304983454B186F2DD5F43A /* akre-city.watchface in Resources */,
+				EBAFB921D7E95CDB9482E731 /* aesthetic-zagros-cream.watchface in Resources */,
+				03F0B107383F001129957BA8 /* aesthetic-nergiz.watchface in Resources */,
+				6FDAD181F76612E65AB7E045 /* aesthetic-nergiz-info.watchface in Resources */,
+				A8A274D1F23CD082D47D59DB /* aesthetic-kilim-rose.watchface in Resources */,
+				C6E35613177FA57F96F36890 /* aesthetic-hinar.watchface in Resources */,
+				990A820A5F7EBECBE6874E3B /* aesthetic-hawraman-sage.watchface in Resources */,
+				4242F3DA30908906CD0ABF6B /* aesthetic-chai.watchface in Resources */,
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,

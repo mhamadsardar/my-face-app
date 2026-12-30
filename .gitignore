@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Generated at Codemagic build time by tools/make_photo_faces.py --all
+ios/WatchFaces/*.watchface
+!ios/WatchFaces/solar.watchface
+!ios/WatchFaces/modular.watchface
+binary-assets/ios/WatchFaces/*.watchface.b64*
+!binary-assets/ios/WatchFaces/solar.watchface.b64
+!binary-assets/ios/WatchFaces/modular.watchface.b64
