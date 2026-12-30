@@ -208,9 +208,19 @@ Steps only you can do:
    Store Connect with that key and name the integration `codemagic`
    (must match `integrations: app_store_connect: codemagic` in YAML),
    or rename it in the YAML to match.
-5. In Codemagic > Environment variables, create group
-   `appstore_credentials` and add `APP_STORE_APPLE_ID` = the numeric
-   Apple ID from step 2. Mark values secret where applicable.
+5. Create a certificate private key on your own computer (once, keep
+   the file safe and reuse the same key for every build so Codemagic
+   reuses the same distribution certificate instead of creating new
+   ones until Apple refuses):
+   `openssl genrsa -out certificate_private_key.pem 2048`
+   In Codemagic > Environment variables, create group
+   `appstore_credentials` and add two **secret** variables:
+   - `APP_STORE_APPLE_ID` = the numeric Apple ID from step 2
+   - `CERTIFICATE_PRIVATE_KEY` = the full contents of
+     `certificate_private_key.pem` (including the BEGIN/END lines)
+   Mark both **Secret**. Never commit the key, the `.p8` file, or
+   these values to the repository; the workflow only reads them from
+   the secret group (`--certificate-key=@env:CERTIFICATE_PRIVATE_KEY`).
 6. In App Store Connect > TestFlight, create a beta group named
    `Internal Testers` and add yourself, or change `beta_groups` in
    the YAML.

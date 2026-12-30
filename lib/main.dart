@@ -1779,6 +1779,20 @@ class _FaceCard extends StatelessWidget {
 // Watch face preview (drawn entirely in Flutter)
 // ---------------------------------------------------------------------------
 
+/// Captures the painted export boundary as PNG bytes.
+/// The boundary must be in the tree and painted (not Offstage);
+/// the app keeps it positioned off-screen instead.
+Future<Uint8List> captureFacePhotoPng(GlobalKey boundaryKey) async {
+  // Boundary is kept painted off-screen, so it is ready to capture.
+  final boundary =
+      boundaryKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+  if (boundary == null) throw Exception('Face preview is not ready.');
+  final image = await boundary.toImage(pixelRatio: 4);
+  final data = await image.toByteData(format: ui.ImageByteFormat.png);
+  if (data == null) throw Exception('Could not make the face photo.');
+  return data.buffer.asUint8List();
+}
+
 class WatchFacePreview extends StatelessWidget {
   const WatchFacePreview({
     super.key,
@@ -1847,10 +1861,16 @@ class WatchFacePreview extends StatelessWidget {
                   ),
                 ] else
                   CustomPaint(
-                    painter: _FacePainter(face: face, accent: accent, now: now, forExport: forExport),
+                    painter: _FacePainter(
+                      face: face,
+                      accent: accent,
+                      now: now,
+                      forExport: forExport,
+                    ),
                   ),
                 // Date
-                if (!forExport && !analogLike &&
+                if (!forExport &&
+                    !analogLike &&
                     face.imageAsset == null &&
                     face.kind != FaceKind.modular &&
                     complications.isEmpty)
@@ -2102,7 +2122,12 @@ class WatchFacePreview extends StatelessWidget {
 }
 
 class _FacePainter extends CustomPainter {
-  _FacePainter({required this.face, required this.accent, required this.now, this.forExport = false});
+  _FacePainter({
+    required this.face,
+    required this.accent,
+    required this.now,
+    this.forExport = false,
+  });
 
   final WatchFaceStyle face;
   final Color accent;
@@ -2412,7 +2437,7 @@ class _FacePainter extends CustomPainter {
           4,
         );
         const numerals = ['XII', '3', 'VI', '9'];
-        for (var i = 0; i < 4; i++) {
+        for (var i = 0; !forExport && i < 4; i++) {
           final angle = -math.pi / 2 + i * math.pi / 2;
           final p =
               center + Offset(math.cos(angle), math.sin(angle)) * r * 0.66;
@@ -2462,8 +2487,9 @@ class _FacePainter extends CustomPainter {
             modulePaint,
           );
         }
+        // Fake heart/weather/steps/battery data: preview only, never export.
         final labels = ['♥ 72', '☀ 24°', 'STEPS  8,432  •  BATTERY 86%'];
-        for (var i = 0; i < modules.length; i++) {
+        for (var i = 0; !forExport && i < modules.length; i++) {
           final painter = TextPainter(
             text: TextSpan(
               text: labels[i],
@@ -4571,6 +4597,12 @@ class _FacePainter extends CustomPainter {
     double fontSize,
     Color color,
   ) {
+    // Export: no clock numerals or fake numeric data (e.g. Kurdish
+    // numerals, diver '200m'). Artwork words (city names, MYFaces) stay.
+    if (forExport &&
+        RegExp(r'[0-9\u0660-\u0669\u06F0-\u06F9]').hasMatch(text)) {
+      return;
+    }
     final painter = TextPainter(
       text: TextSpan(
         text: text,
@@ -4662,7 +4694,8 @@ class _FacePainter extends CustomPainter {
   bool shouldRepaint(_FacePainter oldDelegate) =>
       oldDelegate.face != face ||
       oldDelegate.accent != accent ||
-      oldDelegate.now != now || oldDelegate.forExport != forExport;
+      oldDelegate.now != now ||
+      oldDelegate.forExport != forExport;
 }
 
 // ---------------------------------------------------------------------------
@@ -4930,14 +4963,7 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
   Future<void> _saveFacePhotoForWatch() async {
     setState(() => _exporting = true);
     try {
-      final boundary =
-          _faceExportKey.currentContext?.findRenderObject()
-              as RenderRepaintBoundary?;
-      if (boundary == null) throw Exception('Face preview is not ready.');
-      final image = await boundary.toImage(pixelRatio: 4);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      if (data == null) throw Exception('Could not make the face photo.');
-      final bytes = data.buffer.asUint8List();
+      final bytes = await captureFacePhotoPng(_faceExportKey);
       await SharePlus.instance.share(
         ShareParams(
           files: [
@@ -5001,47 +5027,55 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
     final theme = Theme.of(context);
     final face = widget.face;
 
-    final preview = Column(
+    final preview = Stack(
+      clipBehavior: Clip.none,
       children: [
-        // Off-screen export render: artwork only at watch aspect
-        // ratio (0.82), captured by _saveFacePhotoForWatch.
-        Offstage(
-          child: SizedBox(
-            width: 410,
-            child: RepaintBoundary(
-              key: _faceExportKey,
-              child: WatchFacePreview(
-                face: face,
-                accent: _accent,
-                now: _now,
-                complications: const {},
-                forExport: true,
+        // Export render: artwork only at watch aspect ratio (0.82),
+        // captured by _saveFacePhotoForWatch. It must be PAINTED to
+        // capture, so no Offstage/Visibility(visible:false): it is
+        // positioned far off-screen instead, painted but not visible.
+        Positioned(
+          left: -2000,
+          top: 0,
+          width: 410,
+          height: 500,
+          child: RepaintBoundary(
+            key: _faceExportKey,
+            child: WatchFacePreview(
+              face: face,
+              accent: _accent,
+              now: _now,
+              complications: const {},
+              forExport: true,
+            ),
+          ),
+        ),
+        Column(
+          children: [
+            _WatchMockup(
+              face: face,
+              accent: _accent,
+              bandColor: _bandColor,
+              caseColor: _caseColor,
+              dimmed: _alwaysOnDim,
+              now: _now,
+              complications: _complications,
+            ),
+            const SizedBox(height: 14),
+            if (_isNativeIOS && _watchPaired != null)
+              Chip(
+                avatar: Icon(
+                  _watchPaired! ? Icons.watch : Icons.watch_off_outlined,
+                  size: 18,
+                ),
+                label: Text(
+                  _watchPaired!
+                      ? 'Apple Watch paired'
+                      : 'No paired Apple Watch found',
+                ),
               ),
-            ),
-          ),
+          ],
         ),
-        _WatchMockup(
-          face: face,
-          accent: _accent,
-          bandColor: _bandColor,
-          caseColor: _caseColor,
-          dimmed: _alwaysOnDim,
-          now: _now,
-          complications: _complications,
-        ),
-        const SizedBox(height: 14),
-        if (_isNativeIOS && _watchPaired != null)
-          Chip(
-            avatar: Icon(
-              _watchPaired! ? Icons.watch : Icons.watch_off_outlined,
-              size: 18,
-            ),
-            label: Text(
-              _watchPaired!
-                  ? 'Apple Watch paired'
-                  : 'No paired Apple Watch found',
-            ),
-          ),
       ],
     );
 
@@ -5458,11 +5492,11 @@ class _WatchMockup extends StatelessWidget {
                   child: Stack(
                     children: [
                       WatchFacePreview(
-                          face: face,
-                          accent: accent,
-                          now: now,
-                          complications: complications,
-                        ),
+                        face: face,
+                        accent: accent,
+                        now: now,
+                        complications: complications,
+                      ),
                       if (dimmed)
                         Positioned.fill(
                           child: IgnorePointer(

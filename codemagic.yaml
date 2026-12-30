@@ -97,7 +97,8 @@ workflows:
         - appstore_credentials
       vars:
         BUNDLE_ID: "com.mohammed.myfaces"
-        APP_STORE_APPLE_ID: $APP_STORE_APPLE_ID
+        # APP_STORE_APPLE_ID and CERTIFICATE_PRIVATE_KEY come from the
+        # secret appstore_credentials group above. Never commit them.
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.mohammed.myfaces
@@ -117,7 +118,7 @@ workflows:
       - name: Set up code signing
         script: |
           keychain initialize
-          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create --certificate-key=@env:CERTIFICATE_PRIVATE_KEY
           keychain add-certificates
           xcode-project use-profiles
       - name: Get Flutter packages

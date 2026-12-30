@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:myfaces/main.dart';
@@ -131,5 +133,67 @@ void main() {
     expect(restored.name, 'Test');
     expect(restored.face.id, 'neon');
     expect(restored.complications, ['heartRate', 'date']);
+  });
+
+  testWidgets('Export capture really produces a PNG for all 60 faces', (
+    WidgetTester tester,
+  ) async {
+    _useLargeSurface(tester);
+    for (final face in kWatchFaces) {
+      final key = GlobalKey();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: -2000,
+                top: 0,
+                width: 410,
+                height: 500,
+                child: RepaintBoundary(
+                  key: key,
+                  child: WatchFacePreview(
+                    face: face,
+                    accent: face.accent,
+                    now: DateTime(2026, 12, 30, 10, 9),
+                    complications: const {},
+                    forExport: true,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+      await tester.pump();
+      // Let asset images (city faces) finish loading.
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+      final bytes = await tester.runAsync(() => captureFacePhotoPng(key));
+      expect(bytes, isNotNull, reason: face.id);
+      expect(bytes!.length, greaterThan(1000), reason: face.id);
+      // PNG signature.
+      expect(bytes.sublist(0, 8), [
+        0x89,
+        0x50,
+        0x4E,
+        0x47,
+        0x0D,
+        0x0A,
+        0x1A,
+        0x0A,
+      ], reason: face.id);
+      // Decode and check dimensions: 410 wide x 500 tall, pixelRatio 4.
+      final codec = await tester.runAsync(
+        () => ui.instantiateImageCodec(bytes),
+      );
+      final frame = await tester.runAsync(() => codec!.getNextFrame());
+      expect(frame!.image.width, 1640, reason: face.id);
+      expect(frame.image.height, 2000, reason: face.id);
+    }
+    await tester.pumpWidget(const SizedBox());
   });
 }
