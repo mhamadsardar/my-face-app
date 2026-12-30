@@ -80,11 +80,14 @@ workflows:
           PY
       - name: Build iOS app (no code signing)
         script: |
+          set -eu
           flutter build ios --release --no-codesign --config-only
           xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release -sdk iphoneos -derivedDataPath build/ios-derived CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p build/ios/iphoneos
           find build -name "Runner.app" -type d
           APP_PATH=$(find build/ios-derived -name "Runner.app" -type d | head -1)
+          test -n "$APP_PATH" || { echo "ERROR: Runner.app not found - build failed"; exit 1; }
+          test -d "$APP_PATH" || { echo "ERROR: Runner.app missing at $APP_PATH"; exit 1; }
           echo "App path: $APP_PATH"
           ls -la "$APP_PATH"
           cp -r "$APP_PATH" build/ios/iphoneos/
@@ -96,9 +99,19 @@ workflows:
           ls build/ios/iphoneos/Runner.app/*.watchface | head
       - name: Package unsigned IPA
         script: |
+          set -eu
+          test -d build/ios/iphoneos/Runner.app || { echo "ERROR: Runner.app missing, refusing to package empty IPA"; exit 1; }
+          test -f build/ios/iphoneos/Runner.app/Runner || { echo "ERROR: Runner executable missing"; exit 1; }
+          test -d build/ios/iphoneos/Runner.app/Watch/MyFacesWatch.app || { echo "ERROR: watch app missing in Runner.app"; exit 1; }
+          rm -rf Payload myfaces-watch-unsigned.ipa
           mkdir -p Payload
           cp -r build/ios/iphoneos/Runner.app Payload/
           zip -r myfaces-watch-unsigned.ipa Payload
+          SIZE=$(stat -f%z myfaces-watch-unsigned.ipa)
+          echo "IPA size: $SIZE"
+          test "$SIZE" -gt 1000000 || { echo "ERROR: IPA too small ($SIZE bytes), empty package"; exit 1; }
+          unzip -l myfaces-watch-unsigned.ipa | grep -q "Payload/Runner.app/Runner" || { echo "ERROR: IPA lacks Runner executable"; exit 1; }
+          unzip -l myfaces-watch-unsigned.ipa | grep -q "MyFacesWatch.app" || { echo "ERROR: IPA lacks watch app"; exit 1; }
     artifacts:
       - myfaces-watch-unsigned.ipa
       - build/ios/iphoneos/*.app

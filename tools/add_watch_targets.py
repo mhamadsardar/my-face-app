@@ -5,8 +5,21 @@ extension in watch app (PlugIns). Idempotent."""
 import pathlib, sys
 P = pathlib.Path(__file__).resolve().parent.parent / "ios/Runner.xcodeproj/project.pbxproj"
 s = P.read_text()
+import re
 if "MyFacesWatch" in s:
-    print("watch targets already present"); sys.exit(0)
+    # Repair mode: ensure project targets list registers both targets
+    # (earlier version's replace pattern silently failed to match).
+    wt, ct = "BB000000000000000000000F", "BB0000000000000000000010"
+    m = re.search(r"(\t\t\ttargets = \(\n)(.*?)(\t\t\t\);)", s, re.S)
+    assert m, "PBXProject targets list not found"
+    body = m.group(2)
+    if wt not in body:
+        body += f"\t\t\t\t{wt} /* MyFacesWatch */,\n"
+    if ct not in body:
+        body += f"\t\t\t\t{ct} /* MyFacesComplications */,\n"
+    s = s[:m.start()] + m.group(1) + body + m.group(3) + s[m.end():]
+    assert wt in re.search(r"\t\t\ttargets = \((.*?)\)", s, re.S).group(1)
+    P.write_text(s); print("watch targets present, targets list verified/repaired"); sys.exit(0)
 
 def I(n): return f"BB{n:022X}"  # 24-char id
 # ids
@@ -111,8 +124,10 @@ s = s.replace("\t\t\t\t3B06AD1E1E4923F5004D2608 /* Thin Binary */,\n",
 s = s.replace("\t\t\tdependencies = (\n\t\t\t);\n\t\t\tname = Runner;",
               f"\t\t\tdependencies = ( {dep_watch}, );\n\t\t\tname = Runner;", 1)
 # project targets + TargetAttributes
-s = s.replace("\t\t\t\t331C8080294A63A400263BE5 /* RunnerTests */,\n\t\t\t};\n\t\t};\n/* End PBXProject section */",
-              f"\t\t\t\t331C8080294A63A400263BE5 /* RunnerTests */,\n\t\t\t\t{watch_target} /* MyFacesWatch */,\n\t\t\t\t{comp_target} /* MyFacesComplications */,\n\t\t\t}};\n\t\t}};\n/* End PBXProject section */", 1)
+_old = "\t\t\t\t331C8080294A63A400263BE5 /* RunnerTests */,\n\t\t\t);"
+assert _old in s, "PBXProject targets list pattern not found"
+s = s.replace(_old,
+              f"\t\t\t\t331C8080294A63A400263BE5 /* RunnerTests */,\n\t\t\t\t{watch_target} /* MyFacesWatch */,\n\t\t\t\t{comp_target} /* MyFacesComplications */,\n\t\t\t);", 1)
 s = s.replace("\t\t\t\t97C146ED1CF9000F007C117D = {\n\t\t\t\t\tCreatedOnToolsVersion = 7.3.1;\n\t\t\t\t\tLastSwiftMigration = 1100;\n\t\t\t\t};",
               "\t\t\t\t97C146ED1CF9000F007C117D = {\n\t\t\t\t\tCreatedOnToolsVersion = 7.3.1;\n\t\t\t\t\tLastSwiftMigration = 1100;\n\t\t\t\t};\n"
               f"\t\t\t\t{watch_target} = {{ CreatedOnToolsVersion = 15.0; }};\n\t\t\t\t{comp_target} = {{ CreatedOnToolsVersion = 15.0; }};", 1)
@@ -168,5 +183,8 @@ ins("/* End XCConfigurationList section */", f"""\t\t{watch_cfglist} /* Build co
 \t\t\tdefaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
 \t\t}};
 """)
+import re as _re
+_t = _re.search(r"\t\t\ttargets = \((.*?)\)", s, _re.S).group(1)
+assert watch_target in _t and comp_target in _t, "targets not registered in PBXProject"
 P.write_text(s)
-print("watch targets added")
+print("watch targets added and registered")
