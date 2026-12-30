@@ -1039,6 +1039,14 @@ const List<String> _months = [
   'DEC',
 ];
 
+int _newrozDays(DateTime now) {
+  var next = DateTime(now.year, 3, 21);
+  if (!next.isAfter(DateTime(now.year, now.month, now.day))) {
+    next = DateTime(now.year + 1, 3, 21);
+  }
+  return next.difference(DateTime(now.year, now.month, now.day)).inDays;
+}
+
 String formatDate(DateTime time) =>
     '${_weekdays[time.weekday - 1]} ${time.day} ${_months[time.month - 1]}';
 
@@ -4740,6 +4748,7 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
   bool _adding = false;
   bool _exporting = false;
   bool _hasWatchfaceFile = false;
+  Set<String> _bundledNames = {};
   final GlobalKey _faceExportKey = GlobalKey();
 
   late final Set<Complication> _complications;
@@ -4819,7 +4828,7 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
       );
       if (mounted) {
         setState(
-          () => _hasWatchfaceFile = names?.contains(widget.face.id) ?? false,
+          () { _bundledNames = (names ?? []).toSet(); _hasWatchfaceFile = _bundledNames.contains(widget.face.id); },
         );
       }
     } on MissingPluginException {
@@ -4829,7 +4838,7 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
     }
   }
 
-  Future<void> _addToAppleWatch() async {
+  Future<void> _addToAppleWatch([String? faceFileId]) async {
     if (!_isNativeIOS) {
       await _showInfoDialog(
         title: 'Open on your iPhone',
@@ -4847,7 +4856,7 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
     setState(() => _adding = true);
     try {
       final added = await _channel.invokeMethod<bool>('addWatchFace', {
-        'name': widget.face.id,
+        'name': faceFileId ?? widget.face.id,
       });
       if (!mounted) return;
       if (added == true) {
@@ -5310,6 +5319,37 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
             'not sent by "Add to Apple Watch". It adds the ready-made '
             'face file exactly as it is. Customize it after adding, '
             'in the Watch app.',
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 12),
+          // Ready-made complication presets (Photos face top/bottom slots,
+          // like Calendar/Weather/Activity in real shared .watchface files).
+          for (final preset in const [
+            ('info', 'Add with Calendar + Weather'),
+            ('activity', 'Add with Weather + Activity rings'),
+          ])
+            if (_bundledNames.contains('${widget.face.id}-${preset.$1}')) ...[
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: _adding
+                      ? null
+                      : () => _addToAppleWatch(
+                            '${widget.face.id}-${preset.$1}',
+                          ),
+                  icon: const Icon(Icons.watch_outlined),
+                  label: Text(preset.$2),
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+          Text(
+            'Photos faces have top and bottom complication slots. '
+            'Chronograph, Meridian and Infograph are Apple clock styles '
+            'with their own slots (Activity, Weather, Timer and more); '
+            'customize those in the Watch app after adding.',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -6477,6 +6517,55 @@ class HomePage extends StatelessWidget {
                       const Icon(Icons.arrow_forward, color: Colors.white),
                     ],
                   ),
+                ),
+              ),
+            ),
+            sectionTitle('Kurdistan'),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '☀️ Newroz — ${_newrozDays(now)} days to 21 March',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      '10 Kurdistan city photo faces can be added to '
+                      'Apple Watch: Erbil, Sulaymaniyah, Duhok, Zakho, '
+                      'Amedi, Akre, Rawandiz, Korek, Kirkuk and Halabja. '
+                      'Erbil also has Calendar + Weather and Weather + '
+                      'Activity rings versions.',
+                    ),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final city in const [
+                          'Erbil · هەولێر',
+                          'Sulaymaniyah · سلێمانی',
+                          'Duhok · دهۆک',
+                          'Zakho · زاخۆ',
+                          'Amedi · ئامێدی',
+                          'Akre · ئاکرێ',
+                          'Rawandiz · ڕەواندز',
+                          'Korek · کۆڕەک',
+                          'Kirkuk · کەرکووک',
+                          'Halabja · هەڵەبجە',
+                        ])
+                          ActionChip(
+                            label: Text(city),
+                            onPressed: () =>
+                                onOpenGallery(filter: 'Kurdish Cities'),
+                          ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
             ),
