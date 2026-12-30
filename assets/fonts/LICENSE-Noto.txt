@@ -1,0 +1,3 @@
+Noto Sans Arabic is licensed under the SIL Open Font License 1.1.
+Source: Google Noto Fonts (system fonts-noto package).
+Full license: https://openfontlicense.org

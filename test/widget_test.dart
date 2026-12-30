@@ -1,0 +1,132 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:myfaces/main.dart';
+
+void _useLargeSurface(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1280, 1700);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+}
+
+void main() {
+  testWidgets('Onboarding shows first, then Home', (WidgetTester tester) async {
+    _useLargeSurface(tester);
+    await tester.pumpWidget(
+      MyFacesApp(initialData: AppData(onboardingSeen: false)),
+    );
+    await tester.pump();
+
+    expect(find.text('Welcome to MYFaces'), findsOneWidget);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hello, mohammed'), findsOneWidget);
+    expect(find.text('Featured face of the day'), findsOneWidget);
+    expect(find.text('Trending now'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Gallery, customizer, collection and settings work', (
+    WidgetTester tester,
+  ) async {
+    _useLargeSurface(tester);
+    await tester.pumpWidget(MyFacesApp(initialData: AppData()));
+    await tester.pump();
+
+    await tester.tap(find.text('Gallery').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Kurdish'), findsWidgets);
+    expect(find.byType(WatchFacePreview), findsWidgets);
+
+    // Kurdish collection filter shows the Kurdish faces.
+    await tester.tap(find.text('Kurdish').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Newroz Sunrise'), findsWidgets);
+    expect(find.text('Roj Sun'), findsWidgets);
+
+    await tester.ensureVisible(find.text('Newroz Sunrise').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Newroz Sunrise').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Accent color'), findsOneWidget);
+    expect(find.text('Band color'), findsOneWidget);
+    expect(find.text('Add to Apple Watch'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Collection').last);
+    await tester.pumpAndSettle();
+    expect(find.text('My Collection'), findsOneWidget);
+    await tester.tap(find.text('Favorites'));
+    await tester.pumpAndSettle();
+    expect(find.text('Neon'), findsWidgets);
+
+    await tester.tap(find.text('Settings').last);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.textContaining('not affiliated'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.textContaining('not affiliated'), findsWidgets);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('Studio can save a design to the collection', (
+    WidgetTester tester,
+  ) async {
+    _useLargeSurface(tester);
+    final data = AppData();
+    await tester.pumpWidget(MyFacesApp(initialData: data));
+    await tester.pump();
+
+    await tester.tap(find.text('Studio').last);
+    await tester.pumpAndSettle();
+    expect(find.text('MYFaces Studio'), findsOneWidget);
+
+    await tester.tap(find.text('Save to collection'));
+    await tester.pumpAndSettle();
+    expect(data.designs.length, 1);
+
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('There are exactly 60 face styles with unique ids', () {
+    expect(kWatchFaces.length, 60);
+    expect(kWatchFaces.map((f) => f.id).toSet().length, 60);
+  });
+
+  test('Kurdish collection has 16 faces, Kurdish Cities has 10', () {
+    final kurdish = kWatchFaces
+        .where((f) => f.category == FaceCategory.kurdish)
+        .toList();
+    expect(kurdish.length, 16);
+    expect(kurdish.map((f) => f.name), contains('Newroz Sunrise'));
+    expect(kurdish.map((f) => f.name), contains('Roj Sun'));
+    final cities = kWatchFaces
+        .where((f) => f.category == FaceCategory.kurdishCities)
+        .toList();
+    expect(cities.length, 10);
+    expect(cities.map((f) => f.id), contains('erbil-city'));
+    expect(cities.map((f) => f.id), contains('zakho-city'));
+  });
+
+  test('SavedDesign survives a JSON round trip', () {
+    final design = SavedDesign(
+      id: '1',
+      name: 'Test',
+      faceId: 'neon',
+      accentValue: 0xFF00E5FF,
+      bandValue: 0xFF1C1C22,
+      caseValue: 0xFF2A2A32,
+      complications: const ['heartRate', 'date'],
+      createdAt: DateTime(2026, 12, 30),
+    );
+    final restored = SavedDesign.fromJson(design.toJson());
+    expect(restored.name, 'Test');
+    expect(restored.face.id, 'neon');
+    expect(restored.complications, ['heartRate', 'date']);
+  });
+}
