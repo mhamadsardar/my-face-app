@@ -98,9 +98,9 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  test('There are exactly 60 face styles with unique ids', () {
-    expect(kWatchFaces.length, 60);
-    expect(kWatchFaces.map((f) => f.id).toSet().length, 60);
+  test('There are exactly 78 face styles with unique ids', () {
+    expect(kWatchFaces.length, 78);
+    expect(kWatchFaces.map((f) => f.id).toSet().length, 78);
   });
 
   test('Kurdish collection has 16 faces, Kurdish Cities has 10', () {
@@ -116,6 +116,20 @@ void main() {
     expect(cities.length, 10);
     expect(cities.map((f) => f.id), contains('erbil-city'));
     expect(cities.map((f) => f.id), contains('zakho-city'));
+  });
+
+  test('New categories have 6 faces each', () {
+    for (final c in [
+      FaceCategory.classicDigital,
+      FaceCategory.aesthetic,
+      FaceCategory.complications,
+    ]) {
+      expect(
+        kWatchFaces.where((f) => f.category == c).length,
+        6,
+        reason: c.label,
+      );
+    }
   });
 
   test('SavedDesign survives a JSON round trip', () {
@@ -135,7 +149,7 @@ void main() {
     expect(restored.complications, ['heartRate', 'date']);
   });
 
-  testWidgets('Export capture really produces a PNG for all 60 faces', (
+  testWidgets('Export capture really produces a PNG for all 78 faces', (
     WidgetTester tester,
   ) async {
     _useLargeSurface(tester);

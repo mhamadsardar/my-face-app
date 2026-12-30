@@ -22,6 +22,24 @@ ARTWORK={
  "korek-city":"assets/city/korek-cable-car.webp",
  "kirkuk-city":"assets/city/kirkuk-citadel.webp",
  "halabja-city":"assets/city/halabja-ahmad-awa.webp",
+ "classic-hewler-lcd":"assets/generated/classic-hewler-lcd.png",
+ "classic-zagros-lcd":"assets/generated/classic-zagros-lcd.png",
+ "classic-kilim-digital":"assets/generated/classic-kilim-digital.png",
+ "classic-newroz-digital":"assets/generated/classic-newroz-digital.png",
+ "classic-suli-lcd":"assets/generated/classic-suli-lcd.png",
+ "classic-roj-digital":"assets/generated/classic-roj-digital.png",
+ "aesthetic-nergiz":"assets/generated/aesthetic-nergiz.png",
+ "aesthetic-hinar":"assets/generated/aesthetic-hinar.png",
+ "aesthetic-zagros-cream":"assets/generated/aesthetic-zagros-cream.png",
+ "aesthetic-hawraman-sage":"assets/generated/aesthetic-hawraman-sage.png",
+ "aesthetic-kilim-rose":"assets/generated/aesthetic-kilim-rose.png",
+ "aesthetic-chai":"assets/generated/aesthetic-chai.png",
+ "comp-hewler-rings":"assets/generated/comp-hewler-rings.png",
+ "comp-zagros-gauges":"assets/generated/comp-zagros-gauges.png",
+ "comp-roj-dials":"assets/generated/comp-roj-dials.png",
+ "comp-kilim-grid":"assets/generated/comp-kilim-grid.png",
+ "comp-newroz-arc":"assets/generated/comp-newroz-arc.png",
+ "comp-halgurd-gauges":"assets/generated/comp-halgurd-gauges.png",
 }
 def crop_ratio(im,ratio):
  w,h=im.size
@@ -91,7 +109,11 @@ def build(face_id,preset="plain"):
    zi.external_attr=(0o40755<<16|0x10) if name.endswith("/") else (0o100644<<16)
    z.writestr(zi,data,compress_type=zipfile.ZIP_STORED if name.endswith("/") else zipfile.ZIP_DEFLATED)
  data=open(out,"rb").read()
- open(os.path.join(B64_DIR,f"{out_id}.watchface.b64"),"w").write(base64.b64encode(data).decode())
+ b64=base64.b64encode(data).decode()
+ for old in os.listdir(B64_DIR):
+  if old.startswith(f"{out_id}.watchface.b64"): os.remove(os.path.join(B64_DIR,old))
+ for i in range(0,len(b64),1000000):  # split parts max 1MB for repo push
+  open(os.path.join(B64_DIR,f"{out_id}.watchface.b64.{i//1000000:02d}"),"w").write(b64[i:i+1000000])
  print(out_id,out,len(data)); return out
 if __name__=="__main__":
  for arg in sys.argv[1:] or ["erbil-city"]:

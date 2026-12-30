@@ -62,6 +62,7 @@ flutter:
 
   assets:
     - assets/city/
+    - assets/generated/
 
   fonts:
     - family: NotoSansArabic

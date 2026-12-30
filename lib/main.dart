@@ -241,7 +241,10 @@ enum FaceCategory {
   classic('Classic'),
   nature('Nature'),
   modern('Modern'),
-  colorful('Colorful');
+  colorful('Colorful'),
+  classicDigital('Classic Digital'),
+  aesthetic('Aesthetic'),
+  complications('Complications');
 
   const FaceCategory(this.label);
   final String label;
@@ -355,7 +358,7 @@ class WatchFaceStyle {
   ];
 }
 
-/// The 60 original face styles, including the 16-face Kurdish
+/// The 78 original face styles, including the 16-face Kurdish
 /// collection and 10 illustrated Kurdish Cities faces. All artwork is drawn in Flutter code; no Apple
 /// artwork or trademarks are used.
 const List<WatchFaceStyle> kWatchFaces = [
@@ -987,6 +990,213 @@ const List<WatchFaceStyle> kWatchFaces = [
     background: Color(0xFF0E2E1F),
     imageAsset: 'assets/city/halabja-ahmad-awa.webp',
     cityLabel: 'HALABJA · Ahmad Awa · هەڵەبجە',
+  ),
+  WatchFaceStyle(
+    id: 'classic-hewler-lcd',
+    name: 'Hewlêr LCD',
+    category: FaceCategory.classicDigital,
+    kind: FaceKind.boldDigital,
+    popularity: 95,
+    description: 'Retro LCD panel under Hewlêr mountains, original artwork.',
+    accent: Color(0xFF40C4FF),
+    background: Color(0xFF0A121E),
+    imageAsset: 'assets/generated/classic-hewler-lcd.png',
+  ),
+  WatchFaceStyle(
+    id: 'classic-zagros-lcd',
+    name: 'Zagros LCD',
+    category: FaceCategory.classicDigital,
+    kind: FaceKind.boldDigital,
+    popularity: 95,
+    description:
+        'Classic digital panel with Zagros ridges and Kurdistan label.',
+    accent: Color(0xFFFFC107),
+    background: Color(0xFF0E1A12),
+    imageAsset: 'assets/generated/classic-zagros-lcd.png',
+  ),
+  WatchFaceStyle(
+    id: 'classic-kilim-digital',
+    name: 'Kilim Digital',
+    category: FaceCategory.classicDigital,
+    kind: FaceKind.boldDigital,
+    popularity: 95,
+    description: 'Retro digital style with Kurdish kilim diamonds.',
+    accent: Color(0xFFEF5350),
+    background: Color(0xFF2A1018),
+    imageAsset: 'assets/generated/classic-kilim-digital.png',
+  ),
+  WatchFaceStyle(
+    id: 'classic-newroz-digital',
+    name: 'Newroz Digital',
+    category: FaceCategory.classicDigital,
+    kind: FaceKind.boldDigital,
+    popularity: 95,
+    description: 'Newroz sun over a classic LCD panel.',
+    accent: Color(0xFFFF8A00),
+    background: Color(0xFF24102E),
+    imageAsset: 'assets/generated/classic-newroz-digital.png',
+  ),
+  WatchFaceStyle(
+    id: 'classic-suli-lcd',
+    name: 'Silêmanî LCD',
+    category: FaceCategory.classicDigital,
+    kind: FaceKind.boldDigital,
+    popularity: 95,
+    description: 'Blue classic digital panel for Silêmanî.',
+    accent: Color(0xFF90CAF9),
+    background: Color(0xFF0A1830),
+    imageAsset: 'assets/generated/classic-suli-lcd.png',
+  ),
+  WatchFaceStyle(
+    id: 'classic-roj-digital',
+    name: 'Roj Digital',
+    category: FaceCategory.classicDigital,
+    kind: FaceKind.boldDigital,
+    popularity: 95,
+    description: 'Golden Roj sun, green classic digital style.',
+    accent: Color(0xFFFFC400),
+    background: Color(0xFF0A2E22),
+    imageAsset: 'assets/generated/classic-roj-digital.png',
+  ),
+  WatchFaceStyle(
+    id: 'aesthetic-nergiz',
+    name: 'Nergiz Aesthetic',
+    category: FaceCategory.aesthetic,
+    kind: FaceKind.nergizFlowers,
+    popularity: 95,
+    description: 'Cream aesthetic face with white-gold nergiz flowers.',
+    accent: Color(0xFFB7791F),
+    background: Color(0xFFF6EEDC),
+    darkText: true,
+    imageAsset: 'assets/generated/aesthetic-nergiz.png',
+  ),
+  WatchFaceStyle(
+    id: 'aesthetic-hinar',
+    name: 'Hinar Aesthetic',
+    category: FaceCategory.aesthetic,
+    kind: FaceKind.hinar,
+    popularity: 95,
+    description: 'Soft rose aesthetic pomegranate artwork.',
+    accent: Color(0xFFB71C30),
+    background: Color(0xFFFAE8E2),
+    darkText: true,
+    imageAsset: 'assets/generated/aesthetic-hinar.png',
+  ),
+  WatchFaceStyle(
+    id: 'aesthetic-zagros-cream',
+    name: 'Zagros Cream',
+    category: FaceCategory.aesthetic,
+    kind: FaceKind.zagrosMountains,
+    popularity: 95,
+    description: 'Cream and taupe Zagros mountains, calm aesthetic style.',
+    accent: Color(0xFF786040),
+    background: Color(0xFFF4EEE2),
+    darkText: true,
+    imageAsset: 'assets/generated/aesthetic-zagros-cream.png',
+  ),
+  WatchFaceStyle(
+    id: 'aesthetic-hawraman-sage',
+    name: 'Hawraman Sage',
+    category: FaceCategory.aesthetic,
+    kind: FaceKind.hawraman,
+    popularity: 95,
+    description: 'Sage-green Hawraman mountains aesthetic face.',
+    accent: Color(0xFF466E50),
+    background: Color(0xFFE2EADC),
+    darkText: true,
+    imageAsset: 'assets/generated/aesthetic-hawraman-sage.png',
+  ),
+  WatchFaceStyle(
+    id: 'aesthetic-kilim-rose',
+    name: 'Kilim Rose',
+    category: FaceCategory.aesthetic,
+    kind: FaceKind.kilimPattern,
+    popularity: 95,
+    description: 'Rose kilim diamonds in a soft aesthetic palette.',
+    accent: Color(0xFFA04650),
+    background: Color(0xFFF8E6E2),
+    darkText: true,
+    imageAsset: 'assets/generated/aesthetic-kilim-rose.png',
+  ),
+  WatchFaceStyle(
+    id: 'aesthetic-chai',
+    name: 'Chai Aesthetic',
+    category: FaceCategory.aesthetic,
+    kind: FaceKind.kurdishChai,
+    popularity: 95,
+    description: 'Amber Kurdish chai glass on warm cream.',
+    accent: Color(0xFF926028),
+    background: Color(0xFFF0E6D6),
+    darkText: true,
+    imageAsset: 'assets/generated/aesthetic-chai.png',
+  ),
+  WatchFaceStyle(
+    id: 'comp-hewler-rings',
+    name: 'Hewlêr Rings',
+    category: FaceCategory.complications,
+    kind: FaceKind.sportRings,
+    popularity: 95,
+    description:
+        'Gauge rings artwork; add with Calendar + Weather complications.',
+    accent: Color(0xFFFFB74D),
+    background: Color(0xFF0A1222),
+    imageAsset: 'assets/generated/comp-hewler-rings.png',
+  ),
+  WatchFaceStyle(
+    id: 'comp-zagros-gauges',
+    name: 'Zagros Gauges',
+    category: FaceCategory.complications,
+    kind: FaceKind.chronograph,
+    popularity: 95,
+    description: 'Zagros gauge artwork; add with Weather + Activity rings.',
+    accent: Color(0xFF00E5A0),
+    background: Color(0xFF0C201A),
+    imageAsset: 'assets/generated/comp-zagros-gauges.png',
+  ),
+  WatchFaceStyle(
+    id: 'comp-roj-dials',
+    name: 'Roj Dials',
+    category: FaceCategory.complications,
+    kind: FaceKind.chronograph,
+    popularity: 95,
+    description: 'Roj sun dials; add with Calendar + Weather complications.',
+    accent: Color(0xFFFFC400),
+    background: Color(0xFF0E2A20),
+    imageAsset: 'assets/generated/comp-roj-dials.png',
+  ),
+  WatchFaceStyle(
+    id: 'comp-kilim-grid',
+    name: 'Kilim Grid',
+    category: FaceCategory.complications,
+    kind: FaceKind.modular,
+    popularity: 95,
+    description: 'Kilim grid blocks; add with Weather + Activity rings.',
+    accent: Color(0xFFEF5350),
+    background: Color(0xFF28101C),
+    imageAsset: 'assets/generated/comp-kilim-grid.png',
+  ),
+  WatchFaceStyle(
+    id: 'comp-newroz-arc',
+    name: 'Newroz Arc',
+    category: FaceCategory.complications,
+    kind: FaceKind.sportRings,
+    popularity: 95,
+    description:
+        'Newroz arc gauges; add with Calendar + Weather complications.',
+    accent: Color(0xFFFF8A00),
+    background: Color(0xFF2A1020),
+    imageAsset: 'assets/generated/comp-newroz-arc.png',
+  ),
+  WatchFaceStyle(
+    id: 'comp-halgurd-gauges',
+    name: 'Halgurd Gauges',
+    category: FaceCategory.complications,
+    kind: FaceKind.chronograph,
+    popularity: 95,
+    description: 'Snowy Halgurd gauges; add with Weather + Activity rings.',
+    accent: Color(0xFFE1F5FE),
+    background: Color(0xFF142438),
+    imageAsset: 'assets/generated/comp-halgurd-gauges.png',
   ),
 ];
 
@@ -4827,9 +5037,10 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
         'bundledWatchFaces',
       );
       if (mounted) {
-        setState(
-          () { _bundledNames = (names ?? []).toSet(); _hasWatchfaceFile = _bundledNames.contains(widget.face.id); },
-        );
+        setState(() {
+          _bundledNames = (names ?? []).toSet();
+          _hasWatchfaceFile = _bundledNames.contains(widget.face.id);
+        });
       }
     } on MissingPluginException {
       // No native bridge in this build.
@@ -5336,9 +5547,8 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
                 child: OutlinedButton.icon(
                   onPressed: _adding
                       ? null
-                      : () => _addToAppleWatch(
-                            '${widget.face.id}-${preset.$1}',
-                          ),
+                      : () =>
+                            _addToAppleWatch('${widget.face.id}-${preset.$1}'),
                   icon: const Icon(Icons.watch_outlined),
                   label: Text(preset.$2),
                 ),
@@ -6695,6 +6905,10 @@ class HomePage extends StatelessWidget {
                       FaceCategory.nature => Icons.eco_outlined,
                       FaceCategory.modern => Icons.bolt_outlined,
                       FaceCategory.colorful => Icons.palette_outlined,
+                      FaceCategory.classicDigital => Icons.watch_outlined,
+                      FaceCategory.aesthetic => Icons.local_florist_outlined,
+                      FaceCategory.complications =>
+                        Icons.dashboard_customize_outlined,
                     }, size: 18),
                     label: Text(category.label),
                     onPressed: () => onOpenGallery(filter: category.label),
