@@ -18,6 +18,8 @@ workflows:
               open(dest, 'wb').write(base64.b64decode(open(src).read()))
           print('binary assets restored')
           PY
+      - name: Bundle .watchface files into iOS app
+        script: python3 tools/add_watchfaces_to_xcode.py
       - name: Generate missing app icons
         script: |
           python3 - <<'PY'
@@ -76,7 +78,7 @@ workflows:
         script: |
           mkdir -p Payload
           cp -r build/ios/iphoneos/Runner.app Payload/
-          zip -r myfaces-unsigned.ipa Payload
+          zip -r myfaces-watch-unsigned.ipa Payload
     artifacts:
-      - myfaces-unsigned.ipa
+      - myfaces-watch-unsigned.ipa
       - build/ios/iphoneos/*.app

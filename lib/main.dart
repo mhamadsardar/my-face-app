@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
@@ -4692,6 +4695,8 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
   Timer? _timer;
   bool? _watchPaired;
   bool _adding = false;
+  bool _exporting = false;
+  final GlobalKey _faceExportKey = GlobalKey();
 
   late final Set<Complication> _complications;
 
@@ -4886,18 +4891,56 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
     );
   }
 
+  Future<void> _saveFacePhotoForWatch() async {
+    setState(() => _exporting = true);
+    try {
+      final boundary =
+          _faceExportKey.currentContext?.findRenderObject()
+              as RenderRepaintBoundary?;
+      if (boundary == null) throw Exception('Face preview is not ready.');
+      final image = await boundary.toImage(pixelRatio: 4);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      if (data == null) throw Exception('Could not make the face photo.');
+      final bytes = data.buffer.asUint8List();
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              bytes,
+              name: '${widget.face.id}-watch-face.png',
+              mimeType: 'image/png',
+            ),
+          ],
+          text:
+              'Save this photo, then open Watch app > Face Gallery > '
+              'Photos > choose this photo > Add.',
+        ),
+      );
+      if (!mounted) return;
+      await _showPhotoFaceInstructions();
+    } catch (e) {
+      if (!mounted) return;
+      await _showInfoDialog(
+        title: 'Could not save face photo',
+        body: 'Please try again. Error: $e',
+      );
+    } finally {
+      if (mounted) setState(() => _exporting = false);
+    }
+  }
+
   Future<void> _showPhotoFaceInstructions() {
     return _showInfoDialog(
-      title: 'Save as a photo face',
+      title: 'Add this face to Apple Watch',
       body:
-          'You can use any design as a photo background today:\n\n'
-          '1. Take a screenshot of this preview (or export the artwork).\n'
-          '2. Save it to Photos on your iPhone.\n'
-          '3. In the Watch app, open Face Gallery → Photos, choose the '
-          'image, then customize time position and complications.\n'
-          '4. Tap Add to send it to your watch.\n\n'
-          'For a true one-tap face, bundle a .watchface file instead — '
-          'see PUBLISHING.md in the project.',
+          '1. In the share menu, tap Save Image. The face photo is now '
+          'in Photos.\n\n'
+          '2. Open the Watch app on your iPhone.\n\n'
+          '3. Tap Face Gallery, then Photos.\n\n'
+          '4. Choose the face photo you saved.\n\n'
+          '5. Tap Add. The face goes to your Apple Watch.\n\n'
+          'Apple does not allow apps to add a real custom face directly, '
+          'so the Photos face is the working way.',
     );
   }
 
@@ -4925,6 +4968,7 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
     final preview = Column(
       children: [
         _WatchMockup(
+          exportKey: _faceExportKey,
           face: face,
           accent: _accent,
           bandColor: _bandColor,
@@ -5152,7 +5196,7 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
         SizedBox(
           width: double.infinity,
           child: FilledButton.icon(
-            onPressed: _adding ? null : _addToAppleWatch,
+            onPressed: _exporting ? null : _saveFacePhotoForWatch,
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 18),
               shape: RoundedRectangleBorder(
@@ -5163,21 +5207,21 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            icon: _adding
+            icon: _exporting
                 ? const SizedBox(
                     width: 20,
                     height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2.5),
                   )
                 : const Icon(Icons.watch_outlined),
-            label: const Text('Add to Apple Watch'),
+            label: const Text('Save face photo for Apple Watch'),
           ),
         ),
         const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
           child: OutlinedButton.icon(
-            onPressed: _showPhotoFaceInstructions,
+            onPressed: _adding ? null : _addToAppleWatch,
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 18),
               shape: RoundedRectangleBorder(
@@ -5188,8 +5232,8 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            icon: const Icon(Icons.photo_outlined),
-            label: const Text('Save as photo face'),
+            icon: const Icon(Icons.watch_outlined),
+            label: const Text('Add .watchface file (if included)'),
           ),
         ),
         const SizedBox(height: 16),
@@ -5247,6 +5291,7 @@ class _FaceDetailPageState extends State<FaceDetailPage> {
 /// A watch mockup: band, case, crown and the live face inside.
 class _WatchMockup extends StatelessWidget {
   const _WatchMockup({
+    this.exportKey,
     required this.face,
     required this.accent,
     required this.now,
@@ -5256,6 +5301,7 @@ class _WatchMockup extends StatelessWidget {
     this.dimmed = false,
   });
 
+  final GlobalKey? exportKey;
   final WatchFaceStyle face;
   final Color accent;
   final DateTime now;
@@ -5317,11 +5363,14 @@ class _WatchMockup extends StatelessWidget {
                   ),
                   child: Stack(
                     children: [
-                      WatchFacePreview(
-                        face: face,
-                        accent: accent,
-                        now: now,
-                        complications: complications,
+                      RepaintBoundary(
+                        key: exportKey,
+                        child: WatchFacePreview(
+                          face: face,
+                          accent: accent,
+                          now: now,
+                          complications: complications,
+                        ),
                       ),
                       if (dimmed)
                         Positioned.fill(
@@ -5657,24 +5706,21 @@ class AboutPage extends StatelessWidget {
                     ),
                     step(
                       2,
-                      'Tap “Add to Apple Watch”',
-                      'On iPhone, the app hands a bundled .watchface '
-                          'file to Apple\'s ClockKit, which opens the '
-                          'Watch app for confirmation.',
+                      'Tap “Save face photo for Apple Watch”',
+                      'Tap Save Image in the share menu. The face '
+                          'photo goes to Photos on your iPhone.',
                     ),
                     step(
                       3,
-                      'Confirm in the Watch app',
-                      'Tap Add there and the face syncs to your paired '
-                          'watch. You can also long-press the watch face '
-                          'to switch between faces.',
+                      'Open Watch app > Face Gallery > Photos',
+                      'Choose the saved face photo, then tap Add. '
+                          'The face goes to your Apple Watch.',
                     ),
                     step(
                       4,
-                      'Or use a photo face',
-                      'Any design can also be saved as an image and '
-                          'added through Face Gallery → Photos in the '
-                          'Watch app.',
+                      'Optional .watchface file',
+                      'If a .watchface file is included in the app, '
+                          'the second button can add it with ClockKit.',
                     ),
                   ],
                 ),
@@ -5953,8 +5999,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
       faceId: 'moon-phase',
       title: 'Send it to your watch',
       body:
-          'On iPhone, tap “Add to Apple Watch” and confirm in the '
-          'Watch app. Or use any design as a photo face.',
+          'Tap “Save face photo for Apple Watch”, save it to '
+          'Photos, then add it in Watch app > Face Gallery > Photos.',
     ),
   ];
 
