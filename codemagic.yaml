@@ -31,6 +31,8 @@ workflows:
         script: |
           python3 -m pip install Pillow || python3 -m pip install --break-system-packages Pillow
           python3 tools/make_photo_faces.py --all
+          python3 tools/make_meridian_face.py
+          python3 tools/add_watch_targets.py
           ls -l ios/WatchFaces/*.watchface
       - name: Bundle .watchface files into iOS app
         script: python3 tools/add_watchfaces_to_xcode.py
@@ -88,6 +90,10 @@ workflows:
           cp -r "$APP_PATH" build/ios/iphoneos/
           ls -la build/ios/iphoneos/Runner.app
           test -f build/ios/iphoneos/Runner.app/Runner
+          echo "Watch content:"; find build/ios/iphoneos/Runner.app -maxdepth 4 -name "*.app" -o -maxdepth 4 -name "*.appex" | sort
+          test -d build/ios/iphoneos/Runner.app/Watch/MyFacesWatch.app
+          test -d build/ios/iphoneos/Runner.app/Watch/MyFacesWatch.app/PlugIns/MyFacesComplications.appex
+          ls build/ios/iphoneos/Runner.app/*.watchface | head
       - name: Package unsigned IPA
         script: |
           mkdir -p Payload
@@ -140,6 +146,8 @@ workflows:
         script: |
           python3 -m pip install Pillow || python3 -m pip install --break-system-packages Pillow
           python3 tools/make_photo_faces.py --all
+          python3 tools/make_meridian_face.py
+          python3 tools/add_watch_targets.py
           ls -l ios/WatchFaces/*.watchface
       - name: Bundle .watchface files into iOS app
         script: python3 tools/add_watchfaces_to_xcode.py
@@ -147,6 +155,8 @@ workflows:
         script: |
           keychain initialize
           app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create --certificate-key=@env:CERTIFICATE_PRIVATE_KEY
+          app-store-connect fetch-signing-files "$BUNDLE_ID.watchkitapp" --type IOS_APP_STORE --create --certificate-key=@env:CERTIFICATE_PRIVATE_KEY
+          app-store-connect fetch-signing-files "$BUNDLE_ID.watchkitapp.watchkitextension" --type IOS_APP_STORE --create --certificate-key=@env:CERTIFICATE_PRIVATE_KEY
           keychain add-certificates
           xcode-project use-profiles
       - name: Get Flutter packages

@@ -59,6 +59,12 @@
 		ADF01C996C5FC41C7943981B /* sulaymaniyah-city-info.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 8329E5345B3C5789DA211593 /* sulaymaniyah-city-info.watchface */; };
 		275484BEC7992A0DBDF190AC /* sulaymaniyah-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 38F91ED2020F9E5E146503F9 /* sulaymaniyah-city.watchface */; };
 		30AC337CCDCB1DD2550981A8 /* zakho-city.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 6F3B4DA1649E5B8919BD7790 /* zakho-city.watchface */; };
+		BB0000000000000000000001 /* MyFacesWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* MyFacesWatchApp.swift */; };
+		BB0000000000000000000002 /* Complications.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000006 /* Complications.swift */; };
+		BB000000000000000000000C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BB000000000000000000000B /* Assets.xcassets */; };
+		BB0000000000000000000019 /* MyFacesWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000003 /* MyFacesWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BB000000000000000000001A /* MyFacesComplications.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000004 /* MyFacesComplications.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		60A578A43E32A04D85D653B3 /* meridian.watchface in Resources */ = {isa = PBXBuildFile; fileRef = 49B4EFAAB0F6C4436C2F70AC /* meridian.watchface */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -68,6 +74,14 @@
 			proxyType = 1;
 			remoteGlobalIDString = 97C146ED1CF9000F007C117D;
 			remoteInfo = Runner;
+		};
+		BB000000000000000000001D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy; containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1; remoteGlobalIDString = BB000000000000000000000F; remoteInfo = MyFacesWatch;
+		};
+		BB000000000000000000001E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy; containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1; remoteGlobalIDString = BB0000000000000000000010; remoteInfo = MyFacesComplications;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -81,6 +95,18 @@
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB0000000000000000000017 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch"; dstSubfolderSpec = 16;
+			files = ( BB0000000000000000000019 /* MyFacesWatch.app in Embed Watch Content */, );
+			name = "Embed Watch Content"; runOnlyForDeploymentPostprocessing = 0;
+		};
+		BB0000000000000000000018 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647;
+			dstPath = ""; dstSubfolderSpec = 13;
+			files = ( BB000000000000000000001A /* MyFacesComplications.appex in Embed Foundation Extensions */, );
+			name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
@@ -145,6 +171,16 @@
 		8329E5345B3C5789DA211593 /* sulaymaniyah-city-info.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = sulaymaniyah-city-info.watchface; path = "../WatchFaces/sulaymaniyah-city-info.watchface"; sourceTree = "<group>"; };
 		38F91ED2020F9E5E146503F9 /* sulaymaniyah-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = sulaymaniyah-city.watchface; path = "../WatchFaces/sulaymaniyah-city.watchface"; sourceTree = "<group>"; };
 		6F3B4DA1649E5B8919BD7790 /* zakho-city.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = zakho-city.watchface; path = "../WatchFaces/zakho-city.watchface"; sourceTree = "<group>"; };
+		BB0000000000000000000003 /* MyFacesWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MyFacesWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000000000000000000004 /* MyFacesComplications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MyFacesComplications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000000000000000000005 /* MyFacesWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyFacesWatchApp.swift; sourceTree = "<group>"; };
+		BB0000000000000000000006 /* Complications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Complications.swift; sourceTree = "<group>"; };
+		BB0000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB0000000000000000000008 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB0000000000000000000009 /* MyFacesWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyFacesWatch.entitlements; sourceTree = "<group>"; };
+		BB000000000000000000000A /* MyFacesComplications.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MyFacesComplications.entitlements; sourceTree = "<group>"; };
+		BB000000000000000000000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		49B4EFAAB0F6C4436C2F70AC /* meridian.watchface */ = {isa = PBXFileReference; lastKnownFileType = file; name = meridian.watchface; path = "../WatchFaces/meridian.watchface"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -156,6 +192,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BB0000000000000000000012 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		BB0000000000000000000015 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -186,6 +224,8 @@
 				97C146F01CF9000F007C117D /* Runner */,
 				97C146EF1CF9000F007C117D /* Products */,
 				331C8082294A63A400263BE5 /* RunnerTests */,
+				BB000000000000000000000D /* MyFacesWatch */,
+				BB000000000000000000000E /* MyFacesComplications */,
 			);
 			sourceTree = "<group>";
 		};
@@ -194,6 +234,8 @@
 			children = (
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
+				BB0000000000000000000003 /* MyFacesWatch.app */,
+				BB0000000000000000000004 /* MyFacesComplications.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -201,6 +243,7 @@
 		97C146F01CF9000F007C117D /* Runner */ = {
 			isa = PBXGroup;
 			children = (
+				49B4EFAAB0F6C4436C2F70AC /* meridian.watchface */,
 				6F3B4DA1649E5B8919BD7790 /* zakho-city.watchface */,
 				38F91ED2020F9E5E146503F9 /* sulaymaniyah-city.watchface */,
 				8329E5345B3C5789DA211593 /* sulaymaniyah-city-info.watchface */,
@@ -257,6 +300,14 @@
 			path = Runner;
 			sourceTree = "<group>";
 		};
+		BB000000000000000000000D /* MyFacesWatch */ = {
+			isa = PBXGroup; children = ( BB0000000000000000000005, BB000000000000000000000B, BB0000000000000000000007, BB0000000000000000000009, );
+			path = MyFacesWatch; sourceTree = "<group>";
+		};
+		BB000000000000000000000E /* MyFacesComplications */ = {
+			isa = PBXGroup; children = ( BB0000000000000000000006, BB0000000000000000000008, BB000000000000000000000A, );
+			path = MyFacesComplications; sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -286,12 +337,12 @@
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
+				BB0000000000000000000017 /* Embed Watch Content */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 			);
 			buildRules = (
 			);
-			dependencies = (
-			);
+			dependencies = ( BB000000000000000000001B, );
 			name = Runner;
 			packageProductDependencies = (
 				78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */,
@@ -299,6 +350,22 @@
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
+		};
+		BB000000000000000000000F /* MyFacesWatch */ = {
+			isa = PBXNativeTarget; buildConfigurationList = BB0000000000000000000025;
+			buildPhases = ( BB0000000000000000000011, BB0000000000000000000012, BB0000000000000000000013, BB0000000000000000000018, );
+			buildRules = (); dependencies = ( BB000000000000000000001C, );
+			name = MyFacesWatch; productName = MyFacesWatch;
+			productReference = BB0000000000000000000003 /* MyFacesWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BB0000000000000000000010 /* MyFacesComplications */ = {
+			isa = PBXNativeTarget; buildConfigurationList = BB0000000000000000000026;
+			buildPhases = ( BB0000000000000000000014, BB0000000000000000000015, BB0000000000000000000016, );
+			buildRules = (); dependencies = ();
+			name = MyFacesComplications; productName = MyFacesComplications;
+			productReference = BB0000000000000000000004 /* MyFacesComplications.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -354,6 +421,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				60A578A43E32A04D85D653B3 /* meridian.watchface in Resources */,
 				30AC337CCDCB1DD2550981A8 /* zakho-city.watchface in Resources */,
 				275484BEC7992A0DBDF190AC /* sulaymaniyah-city.watchface in Resources */,
 				ADF01C996C5FC41C7943981B /* sulaymaniyah-city-info.watchface in Resources */,
@@ -403,6 +471,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BB0000000000000000000013 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( BB000000000000000000000C, ); runOnlyForDeploymentPostprocessing = 0; };
+		BB0000000000000000000016 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
@@ -459,6 +529,8 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		BB0000000000000000000011 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( BB0000000000000000000001, ); runOnlyForDeploymentPostprocessing = 0; };
+		BB0000000000000000000014 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( BB0000000000000000000002, ); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -467,6 +539,8 @@
 			target = 97C146ED1CF9000F007C117D /* Runner */;
 			targetProxy = 331C8085294A63A400263BE5 /* PBXContainerItemProxy */;
 		};
+		BB000000000000000000001B /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = BB000000000000000000000F /* MyFacesWatch */; targetProxy = BB000000000000000000001D; };
+		BB000000000000000000001C /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = BB0000000000000000000010 /* MyFacesComplications */; targetProxy = BB000000000000000000001E; };
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
@@ -766,6 +840,135 @@
 			};
 			name = Release;
 		};
+		BB000000000000000000001F /* Debug */ = {
+			isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MyFacesWatch/MyFacesWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyFacesWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohammed.myfaces.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			}; name = Debug;
+		};
+		BB0000000000000000000020 /* Release */ = {
+			isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MyFacesWatch/MyFacesWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyFacesWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohammed.myfaces.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			}; name = Release;
+		};
+		BB0000000000000000000021 /* Profile */ = {
+			isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MyFacesWatch/MyFacesWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyFacesWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohammed.myfaces.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			}; name = Profile;
+		};
+		BB0000000000000000000022 /* Debug */ = {
+			isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MyFacesComplications/MyFacesComplications.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyFacesComplications/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohammed.myfaces.watchkitapp.watchkitextension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			}; name = Debug;
+		};
+		BB0000000000000000000023 /* Release */ = {
+			isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MyFacesComplications/MyFacesComplications.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyFacesComplications/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohammed.myfaces.watchkitapp.watchkitextension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			}; name = Release;
+		};
+		BB0000000000000000000024 /* Profile */ = {
+			isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MyFacesComplications/MyFacesComplications.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = MyFacesComplications/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohammed.myfaces.watchkitapp.watchkitextension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+			}; name = Profile;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -798,6 +1001,14 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+		BB0000000000000000000025 /* Build configuration list for PBXNativeTarget "MyFacesWatch" */ = {
+			isa = XCConfigurationList; buildConfigurations = ( BB000000000000000000001F, BB0000000000000000000020, BB0000000000000000000021, );
+			defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
+		};
+		BB0000000000000000000026 /* Build configuration list for PBXNativeTarget "MyFacesComplications" */ = {
+			isa = XCConfigurationList; buildConfigurations = ( BB0000000000000000000022, BB0000000000000000000023, BB0000000000000000000024, );
+			defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 

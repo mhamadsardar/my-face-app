@@ -495,6 +495,16 @@ const List<WatchFaceStyle> kWatchFaces = [
     background: Color(0xFF000000),
   ),
   WatchFaceStyle(
+    id: 'meridian',
+    name: 'Meridian Kurdistan',
+    category: FaceCategory.complications,
+    kind: FaceKind.modular,
+    popularity: 99,
+    description: 'Four sub-dials: steps, heart rate, battery and weather from the MYFaces watch app.',
+    accent: Color(0xFFFF453A),
+    background: Color(0xFF000000),
+  ),
+  WatchFaceStyle(
     id: 'world-time',
     name: 'World Time',
     category: FaceCategory.classic,
