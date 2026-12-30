@@ -119,10 +119,7 @@ void main() {
   });
 
   test('New categories have 6 faces each, complications 7 with Meridian', () {
-    for (final c in [
-      FaceCategory.classicDigital,
-      FaceCategory.aesthetic,
-    ]) {
+    for (final c in [FaceCategory.classicDigital, FaceCategory.aesthetic]) {
       expect(
         kWatchFaces.where((f) => f.category == c).length,
         6,
@@ -207,6 +204,34 @@ void main() {
       expect(frame!.image.width, 1640, reason: face.id);
       expect(frame.image.height, 2000, reason: face.id);
     }
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('ImportedWatchFace parses channel map and labels size', () {
+    final face = ImportedWatchFace.fromChannelMap({
+      'name': 'Erbil City.watchface',
+      'path': '/Documents/ImportedWatchFaces/Erbil City.watchface',
+      'sizeBytes': 2624898,
+    });
+    expect(face.displayName, 'Erbil City');
+    expect(face.sizeLabel, '2.5 MB');
+  });
+
+  testWidgets('Collection has Imported section with import button', (
+    WidgetTester tester,
+  ) async {
+    _useLargeSurface(tester);
+    await tester.pumpWidget(MyFacesApp(initialData: AppData()));
+    await tester.pump();
+
+    await tester.tap(find.text('Collection').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Import .watchface file'), findsOneWidget);
+
+    await tester.tap(find.text('Imported'));
+    await tester.pumpAndSettle();
+    expect(find.text('No imported faces yet'), findsOneWidget);
+
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
@@ -136,6 +137,44 @@ class SavedDesign {
     complications: (json['complications'] as List<dynamic>).cast<String>(),
     createdAt: DateTime.parse(json['createdAt'] as String),
   );
+}
+
+/// A `.watchface` file the user imported into the app.
+///
+/// The file itself is saved by the native iOS side in the app's
+/// Documents/ImportedWatchFaces folder (see WatchFaceChannel.swift),
+/// so imported faces survive app restarts. [path] is that saved
+/// file's absolute path, handed back to ClockKit on Add to Watch.
+class ImportedWatchFace {
+  const ImportedWatchFace({
+    required this.name,
+    required this.path,
+    required this.sizeBytes,
+  });
+
+  final String name;
+  final String path;
+  final int sizeBytes;
+
+  factory ImportedWatchFace.fromChannelMap(Map<dynamic, dynamic> map) {
+    return ImportedWatchFace(
+      name: (map['name'] as String?) ?? 'Imported face',
+      path: (map['path'] as String?) ?? '',
+      sizeBytes: (map['sizeBytes'] as num?)?.toInt() ?? 0,
+    );
+  }
+
+  String get displayName => name.toLowerCase().endsWith('.watchface')
+      ? name.substring(0, name.length - '.watchface'.length)
+      : name;
+
+  String get sizeLabel {
+    if (sizeBytes < 1024) return '$sizeBytes B';
+    if (sizeBytes < 1024 * 1024) {
+      return '${(sizeBytes / 1024).toStringAsFixed(1)} KB';
+    }
+    return '${(sizeBytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -7343,7 +7382,199 @@ class CollectionPage extends StatefulWidget {
 }
 
 class _CollectionPageState extends State<CollectionPage> {
-  int _segment = 0; // 0 = saved designs, 1 = favorites
+  int _segment = 0; // 0 = saved designs, 1 = favorites, 2 = imported
+
+  /// Native iOS bridge (ios/Runner/WatchFaceChannel.swift): saves
+  /// imported .watchface files and adds them via ClockKit.
+  static const MethodChannel _channel = MethodChannel('myfaces/clockkit');
+
+  List<ImportedWatchFace> _imported = [];
+  bool _importing = false;
+  String? _addingPath;
+
+  bool get _isNativeIOS =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadImported();
+  }
+
+  Future<void> _loadImported() async {
+    if (!_isNativeIOS) return;
+    try {
+      final list = await _channel.invokeListMethod<dynamic>(
+        'listImportedWatchFaces',
+      );
+      if (!mounted) return;
+      setState(() {
+        _imported = (list ?? [])
+            .whereType<Map<dynamic, dynamic>>()
+            .map(ImportedWatchFace.fromChannelMap)
+            .where((f) => f.path.isNotEmpty)
+            .toList();
+      });
+    } on MissingPluginException {
+      // Native bridge not registered in this build.
+    } on PlatformException {
+      // Leave the Imported section empty; import explains errors.
+    }
+  }
+
+  /// Pick .watchface file(s) and save them into the app.
+  /// They then appear in the Imported section, ready to add.
+  Future<void> _importWatchFaces() async {
+    if (!_isNativeIOS) {
+      await _showImportedInfo(
+        'Open on your iPhone',
+        'Importing a .watchface file works in the iPhone app, '
+            'where the file is saved in MYFaces and can be added '
+            'to your paired Apple Watch.',
+      );
+      return;
+    }
+    setState(() => _importing = true);
+    try {
+      // FileType.any: .watchface has no standard UTI, a custom
+      // extension filter can grey the file out in the picker.
+      final result = await FilePicker.pickFiles(
+        type: FileType.any,
+        allowMultiple: true,
+        withData: true,
+      );
+      if (result == null || result.files.isEmpty) return;
+      var imported = 0;
+      for (final file in result.files) {
+        if (!file.name.toLowerCase().endsWith('.watchface')) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  '“${file.name}” is not a .watchface file, skipped.',
+                ),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          }
+          continue;
+        }
+        final bytes = file.bytes;
+        if (bytes == null || bytes.isEmpty) continue;
+        await _channel.invokeMethod<dynamic>('saveImportedWatchFace', {
+          'name': file.name,
+          'bytes': bytes,
+        });
+        imported++;
+      }
+      await _loadImported();
+      if (!mounted) return;
+      if (imported > 0) {
+        setState(() => _segment = 2);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              imported == 1
+                  ? 'Imported. Find it in the Imported section.'
+                  : '$imported faces imported. Find them in Imported.',
+            ),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } on PlatformException catch (e) {
+      if (!mounted) return;
+      await _showImportedInfo(
+        'Could not import',
+        '${e.message ?? 'The file could not be saved.'}\n\n'
+            'Error domain: ${e.details is Map ? e.details['domain'] : e.code}\n'
+            'Error code: ${e.details is Map ? e.details['code'] : e.code}',
+      );
+    } catch (e) {
+      if (!mounted) return;
+      await _showImportedInfo('Could not import', 'Please try again. $e');
+    } finally {
+      if (mounted) setState(() => _importing = false);
+    }
+  }
+
+  /// Add an imported face: ClockKit opens the Watch app, where
+  /// the user still confirms adding it to the watch.
+  Future<void> _addImportedToWatch(ImportedWatchFace face) async {
+    if (!_isNativeIOS) {
+      await _showImportedInfo(
+        'Open on your iPhone',
+        'Adding an imported face works from the iPhone app with '
+            'a paired Apple Watch.',
+      );
+      return;
+    }
+    setState(() => _addingPath = face.path);
+    try {
+      final added = await _channel.invokeMethod<bool>('addWatchFaceAtPath', {
+        'path': face.path,
+      });
+      if (!mounted) return;
+      if (added == true) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '“${face.displayName}” was sent to the Watch app. '
+              'Confirm there to add it to your watch.',
+            ),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+    } on PlatformException catch (e) {
+      if (!mounted) return;
+      await _showImportedInfo(
+        'Could not add this face',
+        '${e.message ?? 'ClockKit could not add this face.'}\n\n'
+            'Error domain: ${e.details is Map ? e.details['domain'] : e.code}\n'
+            'Error code: ${e.details is Map ? e.details['code'] : e.code}\n'
+            'Message: ${e.message ?? '(none)'}',
+      );
+    } on MissingPluginException {
+      if (!mounted) return;
+      await _showImportedInfo(
+        'Native bridge unavailable',
+        'The iOS ClockKit bridge is not registered in this build. '
+            'Check WatchFaceChannel.swift in ios/Runner.',
+      );
+    } finally {
+      if (mounted) setState(() => _addingPath = null);
+    }
+  }
+
+  Future<void> _deleteImported(ImportedWatchFace face) async {
+    try {
+      await _channel.invokeMethod<bool>('deleteImportedWatchFace', {
+        'path': face.path,
+      });
+    } on PlatformException {
+      // Still refresh below; the list shows what really remains.
+    } on MissingPluginException {
+      // Nothing to delete outside iOS.
+    }
+    await _loadImported();
+  }
+
+  Future<void> _showImportedInfo(String title, String body) {
+    return showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        content: SingleChildScrollView(child: Text(body)),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Got it'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -7375,18 +7606,38 @@ class _CollectionPageState extends State<CollectionPage> {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+            const SizedBox(height: 16),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton.icon(
+                onPressed: _importing ? null : _importWatchFaces,
+                icon: _importing
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.upload_file_outlined),
+                label: const Text('Import .watchface file'),
+              ),
+            ),
             const SizedBox(height: 20),
             SegmentedButton<int>(
               segments: const [
                 ButtonSegment(
                   value: 0,
                   icon: Icon(Icons.bookmark_outline),
-                  label: Text('Saved designs'),
+                  label: Text('Saved'),
                 ),
                 ButtonSegment(
                   value: 1,
                   icon: Icon(Icons.favorite_border),
                   label: Text('Favorites'),
+                ),
+                ButtonSegment(
+                  value: 2,
+                  icon: Icon(Icons.file_download_outlined),
+                  label: Text('Imported'),
                 ),
               ],
               selected: {_segment},
@@ -7395,7 +7646,87 @@ class _CollectionPageState extends State<CollectionPage> {
               },
             ),
             const SizedBox(height: 24),
-            if (_segment == 1) ...[
+            if (_segment == 2) ...[
+              if (_imported.isEmpty) ...[
+                const _EmptyState(
+                  icon: Icons.file_download_outlined,
+                  title: 'No imported faces yet',
+                  message:
+                      'Tap “Import .watchface file” and choose a '
+                      '.watchface file. It is saved here in Imported, '
+                      'then tap Add to Watch and confirm in the '
+                      'Watch app.',
+                ),
+              ] else
+                for (final face in _imported) ...[
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 52,
+                            height: 62,
+                            decoration: BoxDecoration(
+                              color: Colors.black,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: theme.colorScheme.outlineVariant,
+                              ),
+                            ),
+                            child: const Icon(Icons.watch, color: Colors.white),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  face.displayName,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  'Imported · ${face.sizeLabel}',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: theme.colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                FilledButton.icon(
+                                  onPressed: _addingPath == face.path
+                                      ? null
+                                      : () => _addImportedToWatch(face),
+                                  icon: _addingPath == face.path
+                                      ? const SizedBox(
+                                          width: 16,
+                                          height: 16,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                          ),
+                                        )
+                                      : const Icon(Icons.watch, size: 18),
+                                  label: const Text('Add to Watch'),
+                                ),
+                              ],
+                            ),
+                          ),
+                          IconButton(
+                            tooltip: 'Delete imported face',
+                            icon: const Icon(Icons.delete_outline),
+                            onPressed: () => _deleteImported(face),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+            ] else if (_segment == 1) ...[
               if (favoriteFaces.isEmpty) ...[
                 const _EmptyState(
                   icon: Icons.favorite_border,
